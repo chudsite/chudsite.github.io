@@ -7,7 +7,7 @@ ZERO_SHA='0000000000000000000000000000000000000000'
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 HEAD_SHA="$(git rev-parse HEAD)"
 REPO_OWNER="${REPO_OWNER:-chudsite}"
-REPO_NAME="${REPO_NAME:-chudsite}"
+REPO_NAME="${REPO_NAME:-chudsite.github.io}"
 EVENT_NAME="${EVENT_NAME:-push}"
 INPUT_SLUGS="${INPUT_SLUGS:-}"
 GITHUB_BEFORE_SHA="${GITHUB_BEFORE_SHA:-}"
@@ -291,44 +291,10 @@ else
   rm -f "$PAGES_DIR/CNAME"
 fi
 
-if [ ! -f "$PAGES_DIR/index.html" ]; then
-  cat > "$PAGES_DIR/index.html" <<'EOF'
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>chudsite</title>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: system-ui, -apple-system, sans-serif;
-        background: #0d1117;
-        color: #e6edf3;
-      }
-      main {
-        text-align: center;
-        padding: 2rem;
-      }
-      code {
-        background: #161b22;
-        padding: 0.2rem 0.45rem;
-        border-radius: 6px;
-        border: 1px solid #30363d;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>chudsite</h1>
-      <p>QuickSites are hosted at <code>/&lt;slug&gt;/</code>.</p>
-    </main>
-  </body>
-</html>
-EOF
+if [ -f "$REPO_ROOT/index.html" ]; then
+  cp "$REPO_ROOT/index.html" "$PAGES_DIR/index.html"
+elif [ ! -f "$PAGES_DIR/index.html" ]; then
+  printf '<!doctype html><html><body>youre a chud</body></html>\n' > "$PAGES_DIR/index.html"
 fi
 
 printf '%s\n' "$HEAD_SHA" > "$PAGES_DIR/.last-deployed-sha"
