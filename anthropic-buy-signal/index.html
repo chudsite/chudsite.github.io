@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ANTHROPIC BUY SIGNAL — when to ape in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090c;
+    --panel:#0d1117;
+    --panel-2:#111823;
+    --line:#1e2733;
+    --text:#e6edf3;
+    --muted:#7d8b9c;
+    --green:#3ef08a;
+    --amber:#ffc247;
+    --red:#ff5d5d;
+    --cyan:#5cd6ff;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(62,240,138,.10), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, rgba(92,214,255,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  .topbar .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+  .topbar .meta b{color:var(--cyan);font-weight:700}
+
+  /* disclaimer strip */
+  .strip{
+    border:1px solid rgba(255,194,71,.28);
+    background:linear-gradient(90deg, rgba(255,194,71,.09), rgba(255,194,71,.03));
+    color:#ffd88a;
+    font-family:var(--mono);font-size:11.5px;line-height:1.55;
+    padding:11px 14px;border-radius:10px;margin-bottom:22px;
+    letter-spacing:.01em;
+  }
+  .strip b{color:#fff;font-weight:700}
+
+  /* hero signal card */
+  .card{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px 20px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  }
+  .card-head .right{display:flex;align-items:center;gap:14px}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--text);font-size:10px;letter-spacing:.1em}
+
+  .signal-zone{padding:38px 24px 30px;text-align:center;position:relative}
+  .signal-zone::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(600px 200px at 50% 0%, var(--glow, rgba(62,240,138,.16)), transparent 70%);
+    transition:background .5s ease;
+  }
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  #signal{
+    font-family:var(--mono);font-weight:800;
+    font-size:clamp(38px,9vw,86px);
+    line-height:.95;letter-spacing:-.02em;
+    color:var(--green);
+    text-shadow:0 0 40px rgba(62,240,138,.35);
+    transition:color .35s ease, text-shadow .35s ease, transform .25s ease;
+    display:block;
+  }
+  #signal.flip{transform:scale(.965)}
+  #signal-sub{margin-top:16px;font-size:15px;color:#b9c6d4;min-height:22px;transition:opacity .3s}
+
+  .meters{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+  @media(max-width:620px){.meters{grid-template-columns:1fr}}
+  .meter{padding:20px 24px;border-right:1px solid var(--line)}
+  .meter:last-child{border-right:none}
+  @media(max-width:620px){.meter{border-right:none;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:none}}
+  .meter .label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .meter .label span{color:var(--text);font-size:13px;letter-spacing:0;font-weight:700}
+  .bar{height:8px;border-radius:99px;background:#161f2b;overflow:hidden;position:relative}
+  .bar > i{display:block;height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .bar > i.warn{background:linear-gradient(90deg,var(--amber),var(--red))}
+
+  /* grid below */
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+
+  .panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px 18px 8px}
+  .panel h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+
+  .log{display:flex;flex-direction:column;gap:0}
+  .log-row{display:grid;grid-template-columns:78px 1fr 62px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #1a232e;font-family:var(--mono);font-size:12px}
+  .log-row:last-child{border-bottom:none}
+  .log-row .t{color:#556675}
+  .log-row .s{font-weight:700;letter-spacing:.04em}
+  .log-row .p{text-align:right;color:var(--muted)}
+  .s.buy{color:var(--green)}
+  .s.hold{color:var(--cyan)}
+  .s.wait{color:var(--amber)}
+  .s.yolo{color:#ff8ae2}
+
+  .legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .legend li{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #1a232e;font-size:13px;line-height:1.5;color:#c2cedb}
+  .legend li:last-child{border-bottom:none}
+  .legend b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;min-width:82px;display:inline-block;text-transform:uppercase}
+
+  /* reality check */
+  .reality{margin-top:34px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0c1219,#0a0f15);padding:26px 26px 20px}
+  .reality h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+  .reality p.lead{color:var(--muted);margin:0 0 20px;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .mini{border:1px solid var(--line);background:#0b1118;border-radius:12px;padding:16px}
+  .mini .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .mini .d{font-size:13.5px;line-height:1.55;color:#c6d2df}
+  .mini .d b{color:#fff;font-weight:700}
+
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:#5c6b7a;line-height:1.6}
+  .blink{animation:blink 1.1s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> ANTHROPIC BUY SIGNAL</div>
+    <div class="meta">TICKER <b>ANTHRO</b> &nbsp;·&nbsp; EXCHANGE <b>NONE</b> &nbsp;·&nbsp; <span id="clock">--:--:--</span></div>
+  </div>
+
+  <div class="strip">
+    <b>REALITY CHECK:</b> Anthropic is a <b>private company</b>. There is no ANTHRO ticker, no public shares, and you cannot buy stock in it today. This page is a joke indicator. Nothing here is financial advice. Do not send your money to a webpage that blinks at you.
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>LIVE SIGNAL ENGINE · v2.0</div>
+      <div class="right">
+        <span class="badge" id="next">next reading in 8s</span>
+        <span class="badge" id="status">FEED: SIMULATED</span>
+      </div>
+    </div>
+
+    <div class="signal-zone">
+      <div class="eyebrow">SHOULD YOU BUY</div>
+      <span id="signal">BUY</span>
+      <div id="signal-sub">momentum detected in the vibes index</div>
+    </div>
+
+    <div class="meters">
+      <div class="meter">
+        <div class="label">Conviction <span id="conv-v">72%</span></div>
+        <div class="bar"><i id="conv" style="width:72%"></i></div>
+      </div>
+      <div class="meter">
+        <div class="label">FOMO Pressure <span id="fomo-v">58%</span></div>
+        <div class="bar"><i id="fomo" style="width:58%"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Signal Log (last 12)</h2>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="panel">
+      <h2>How to read this</h2>
+      <ul class="legend">
+        <li><b style="color:var(--green)">BUY</b> The vibes are up. Ignore at your peril.</li>
+        <li><b style="color:#ff8ae2">YOLO</b> Maximum confidence. Historically precedes regret.</li>
+        <li><b style="color:var(--cyan)">HOLD</b> Nothing is happening. Enjoy the calm.</li>
+        <li><b style="color:var(--amber)">WAIT</b> Vibes are sideways. Touch grass.</li>
+        <li><b style="color:var(--red)">LIQUIDATE</b> Panic signal. Probably noise.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="reality">
+    <h3>So how would you actually get exposure?</h3>
+    <p class="lead">If you geniunely want Anthropic economics in a portfolio, these are the boring, real options.</p>
+    <div class="cards">
+      <div class="mini">
+        <div class="t">Wait for IPO</div>
+        <div class="d">Anthropic has <b>no announced IPO</b>. Until shares list on an exchange, there is nothing to buy. Any page claiming otherwise is a scam.</div>
+      </div>
+      <div class="mini">
+        <div class="t">Public proxies</div>
+        <div class="d">Mega-cap <b>cloud backers</b> (Amazon, Google) hold strategic stakes and sell compute. You're buying the backer, not Anthropic.</div>
+      </div>
+      <div class="mini">
+        <div class="t">Secondary markets</div>
+        <div class="d">Private shares sometimes trade on <b>accredited-investor</b> platforms — high risk, illiquid, gated. Not for normies.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>ANTHROPIC BUY SIGNAL — a satirical project. Not affiliated with Anthropic.<br>Signals generated by <span class="blink">Math.random()</span> and nothing else.</div>
+    <div style="text-align:right">NO ADVICE · NO TICKER · NO ALPHA<br>© 2026 some chud</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const STATES = [
+    { s:'BUY',       cls:'buy',  c:'#3ef08a', sub:'momentum detected in the vibes index', w:26 },
+    { s:'YOLO',      cls:'yolo', c:'#ff8ae2', sub:'conviction is illegal in 11 states', w:9 },
+    { s:'HOLD',      cls:'hold', c:'#5cd6ff', sub:'the vibes are flat. hydrate.', w:24 },
+    { s:'WAIT',      cls:'wait', c:'#ffc247', sub:'let the market come to you (it will)', w:26 },
+    { s:'LIQUIDATE', cls:'wait', c:'#ff5d5d', sub:'everything is fine. this is fine.', w:15 }
+  ];
+  const WEIGHTED = STATES.flatMap(x => Array(x.w).fill(x));
+
+  const $signal = document.getElementById('signal');
+  const $sub    = document.getElementById('signal-sub');
+  const $conv   = document.getElementById('conv');
+  const $convV  = document.getElementById('conv-v');
+  const $fomo   = document.getElementById('fomo');
+  const $fomoV  = document.getElementById('fomo-v');
+  const $log    = document.getElementById('log');
+  const $next   = document.getElementById('next');
+  const $clock  = document.getElementById('clock');
+  const zone    = document.querySelector('.signal-zone');
+
+  function pick(){ return WEIGHTED[Math.floor(Math.random()*WEIGHTED.length)]; }
+  function rand(a,b){ return Math.round(a + Math.random()*(b-a)); }
+  function hhmmss(d){ return d.toTimeString().slice(0,8); }
+
+  function setSignal(st, first){
+    $signal.textContent = st.s;
+    $signal.style.color = st.c;
+    $signal.style.textShadow = '0 0 40px ' + st.c + '66';
+    $sub.textContent = st.sub;
+    $sub.style.opacity = 0;
+    setTimeout(()=> $sub.style.opacity = 1, 120);
+    zone.style.setProperty('--glow', st.c + '2b');
+    if(!first){
+      $signal.classList.add('flip');
+      setTimeout(()=> $signal.classList.remove('flip'), 180);
+    }
+    // meters
+    const cv = rand(st.s==='YOLO'?78:35, st.s==='YOLO'?99:95);
+    const fm = rand(20, 97);
+    $conv.style.width = cv + '%';
+    $convV.textContent = cv + '%';
+    $fomo.style.width = fm + '%';
+    $fomoV.textContent = fm + '%';
+    $fomo.classList.toggle('warn', fm > 80);
+    $conv.classList.toggle('warn', cv < 40);
+  }
+
+  function logRow(st){
+    const row = document.createElement('div');
+    row.className = 'log-row';
+    const cls = st.s === 'LIQUIDATE' ? 'wait' : st.cls;
+    row.innerHTML = '<span class="t">'+hhmmss(new Date())+'</span>' +
+                    '<span class="s '+cls+'">'+st.s+'</span>' +
+                    '<span class="p">'+rand(3,99)+'%</span>';
+    $log.prepend(row);
+    while($log.children.length > 12) $log.lastChild.remove();
+  }
+
+  // seed log
+  const seed = ['WAIT','HOLD','BUY','WAIT','YOLO','HOLD','WAIT','BUY'];
+  seed.forEach(s => {
+    const st = STATES.find(x=>x.s===s);
+    const row = document.createElement('div');
+    row.className='log-row';
+    const cls = st.s === 'LIQUIDATE' ? 'wait' : st.cls;
+    const t = new Date(Date.now() - (seed.indexOf(s)+1)*7*60000);
+    row.innerHTML = '<span class="t">'+hhmmss(t)+'</span><span class="s '+cls+'">'+st.s+'</span><span class="p">'+rand(3,99)+'%</span>';
+    $log.appendChild(row);
+  });
+
+  let countdown = 8;
+  setSignal(pick(), true);
+
+  setInterval(()=>{
+    countdown--;
+    if(countdown <= 0){
+      countdown = 8;
+      const st = pick();
+      setSignal(st, false);
+      logRow(st);
+    }
+    $next.textContent = 'next reading in ' + countdown + 's';
+  }, 1000);
+
+  setInterval(()=>{ $clock.textContent = hhmmss(new Date()); }, 1000);
+  $clock.textContent = hhmmss(new Date());
+})();
+</script>
+</body>
+</html>
