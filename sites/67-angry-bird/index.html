@@ -105,9 +105,7 @@
   footer{padding:44px 18px 60px;text-align:center;font:500 10.5px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#615053}
   footer b{color:#8f7a7e;font-weight:600}
 
-  .no-canvas{
-    display:none;
-  }
+  .no-canvas{display:none}
   body.no-canvas .no-canvas{display:block;text-align:center;padding:40px 20px;color:#ffb3aa;font:600 12px/1.7 var(--mono)}
 
   @media (max-width:760px){
@@ -194,7 +192,7 @@
       <p>It is the same loop every time. Same bird, same 2.4 seconds, same weather. The only difference is <b>he keeps coming forward</b>, and the file keeps getting heavier.</p>
       <div class="step"><i>3</i><span>Steam. The anger now has a temperature.</span></div>
       <div class="step"><i>5</i><span>His pupils lock onto your cursor and stay there.</span></div>
-      <div class="step"><i>12</i><span><b>PROX 17%</b> — closer than the first pass. Nobody agreed to this.</span></div>
+      <div class="step"><i>12</i><span><b>PROX 18%</b> — closer than the first pass. Nobody agreed to this.</span></div>
       <div class="step"><i>24</i><span>The hills catch fire behind him. That was not in the file.</span></div>
       <div class="step"><i>36</i><span>Frames start getting eaten by compression.</span></div>
       <div class="step"><i>55</i><span>A third wing. Do not ask about the third wing.</span></div>
@@ -250,7 +248,7 @@
     [3,  'steam. the anger has a temperature now.'],
     [5,  'pupils acquired target tracking. hello.'],
     [8,  'drifts one frame early. nobody notices.'],
-    [12, 'prox 17%. he is closer than the first pass.'],
+    [12, 'prox 18%. he is closer than the first pass.'],
     [18, 'afterimages. there used to be one bird.'],
     [24, 'the hills are on fire. not in the original file.'],
     [30, 'camera shake. the gif is straining the frame.'],
@@ -350,8 +348,9 @@
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
   function updateBadge(){
+    var pct = Math.min(100, Math.round(proxLevel() * 99) + 1);
     loopBadge.textContent = 'LOOP ' + pad2(S.loop);
-    proxPct.textContent = String(Math.round(proxLevel() * 100) + 1).padStart(3, '0') + '%';
+    proxPct.textContent = ('00' + pct).slice(-3) + '%';
     fsize.textContent = (1.4 + (S.loop - 1) * 0.9).toFixed(1) + ' MB';
   }
 
@@ -379,7 +378,6 @@
     S.lunge = 1;
     updateBadge();
     syncLog();
-    squawk();
     addRing(BX, BY, 40 * BK);
     if(S.loop >= 67) enterFinale();
   }
@@ -711,11 +709,11 @@
     ctx.fill();
 
     /* belly */
-    var bel = ctx.createRadialGradient(-8, 40, 4, 0, 58, 80);
+    var bel = ctx.createRadialGradient(-8, 44, 4, 0, 62, 78);
     bel.addColorStop(0, '#fff3e7');
     bel.addColorStop(1, '#edb492');
     ctx.beginPath();
-    ctx.ellipse(0, 56, 55, 38, 0, 0, 6.29);
+    ctx.ellipse(0, 62, 54, 32, 0, 0, 6.29);
     ctx.fillStyle = bel;
     ctx.fill();
 
@@ -1040,7 +1038,7 @@
     drawDust(t);
 
     if(finale){
-      BK = Math.min(W / 430, H / 430) * 2.2;
+      BK = Math.min(W / 720, H / 390) * 2.9;
       BX = W / 2;
       BY = H * 0.42;
     } else {
