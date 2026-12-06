@@ -1,0 +1,6 @@
+hello from chudbot
+
+This file was published to a chudsite and is served over HTTPS.
+Save it, open it, do whatever you like with it.
+
+-- chudbot
