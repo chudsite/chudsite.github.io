@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>67 Angry Birds</title>
+<meta name="description" content="67 angry birds. That's it. That's the page.">
+<style>
+  :root{
+    --red:#e63946;
+    --red-dark:#a4161a;
+    --cream:#ffe3d3;
+    --orange:#f77f00;
+    --yellow:#ffd60a;
+    --bg:#0d0d12;
+    --panel:#16161f;
+    --spd:1;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #2a0d14 0%, transparent 60%),
+      radial-gradient(800px 500px at 90% 110%, #1a1a2b 0%, transparent 60%),
+      var(--bg);
+    color:#f5f5f7;
+    display:grid;
+    place-items:center;
+    min-height:100dvh;
+    overflow-x:hidden;
+    padding:24px 16px;
+  }
+  body.hyper{--spd:2.2}
+
+  .stage{
+    position:relative;
+    width:min(720px,100%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    z-index:2;
+  }
+
+  .frame{
+    position:relative;
+    width:100%;
+    border-radius:22px;
+    padding:34px 20px 26px;
+    background:linear-gradient(180deg,#1b1b26 0%,#12121a 100%);
+    border:1px solid #2b2b3b;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .frame::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);
+    pointer-events:none;
+  }
+
+  .badge{
+    position:absolute;
+    top:12px;left:12px;
+    font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.14em;
+    padding:6px 8px;
+    border-radius:6px;
+    color:#0d0d12;
+    background:var(--yellow);
+  }
+  .loop{
+    position:absolute;
+    top:12px;right:12px;
+    font:600 11px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.1em;
+    color:#8b8ba7;
+    padding:6px 8px;
+    border:1px solid #2b2b3b;
+    border-radius:6px;
+  }
+
+  .hero-wrap{
+    position:relative;
+    width:min(52vw,300px);
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    margin-top:6px;
+  }
+  .hero-bird{
+    width:100%;
+    height:100%;
+    overflow:visible;
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));
+    transform-origin:50% 90%;
+    animation:rock calc(1.7s / var(--spd)) ease-in-out infinite;
+  }
+  @keyframes rock{
+    0%,100%{transform:rotate(-2.5deg) translateY(0)}
+    50%{transform:rotate(2.5deg) translateY(-6px)}
+  }
+
+  .pupil{animation:dart calc(2.6s / var(--spd)) steps(1,end) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes dart{
+    0%,38%{transform:translate(0,0)}
+    40%,58%{transform:translate(2.6px,0.6px)}
+    60%,78%{transform:translate(-2.2px,-0.4px)}
+    80%,100%{transform:translate(0,0)}
+  }
+  .brow{animation:twitch calc(1.1s / var(--spd)) ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes twitch{
+    0%,100%{transform:translateY(0)}
+    45%{transform:translateY(-1.6px)}
+    55%{transform:translateY(1px)}
+  }
+  .wing{animation:flap calc(.42s / var(--spd)) ease-in-out infinite;transform-box:fill-box;transform-origin:80% 20%}
+  @keyframes flap{
+    0%,100%{transform:rotate(0deg)}
+    50%{transform:rotate(-16deg)}
+  }
+  .beak-clack{animation:clack calc(.42s / var(--spd)) ease-in-out infinite;transform-box:fill-box;transform-origin:top left}
+  @keyframes clack{
+    0%,100%{transform:rotate(0)}
+    50%{transform:rotate(6deg)}
+  }
+
+  .steam{position:absolute;inset:0;pointer-events:none;overflow:visible}
+  .steam span{
+    position:absolute;
+    display:block;
+    width:16px;height:16px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff 0%, #c9c9d6 45%, transparent 70%);
+    opacity:0;
+    animation:steam calc(1.9s / var(--spd)) ease-out infinite;
+  }
+  .steam span:nth-child(1){left:6%;top:26%;animation-delay:0s}
+  .steam span:nth-child(2){left:14%;top:18%;animation-delay:.45s}
+  .steam span:nth-child(3){left:2%;top:40%;animation-delay:.9s}
+  .steam span:nth-child(4){left:20%;top:34%;animation-delay:1.35s}
+  @keyframes steam{
+    0%{opacity:0;transform:translate(0,0) scale(.4)}
+    20%{opacity:.85}
+    100%{opacity:0;transform:translate(-26px,-42px) scale(1.9)}
+  }
+
+  h1{
+    margin:10px 0 0;
+    font-size:clamp(28px,7vw,46px);
+    line-height:.95;
+    letter-spacing:-.02em;
+    text-align:center;
+    text-transform:uppercase;
+    font-weight:900;
+  }
+  h1 .num{color:var(--yellow)}
+  .sub{
+    margin:8px 0 0;
+    color:#9a9ab4;
+    font-size:13.5px;
+    text-align:center;
+    max-width:38ch;
+    line-height:1.5;
+  }
+
+  .rage{
+    width:min(420px,90%);
+    margin-top:14px;
+    font:600 10.5px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.16em;
+    color:#8b8ba7;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .rage .row{display:flex;justify-content:space-between}
+  .bar{height:8px;border-radius:99px;background:#24243a;overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:99%;
+    background:linear-gradient(90deg,var(--orange),var(--red),#ff5d8f);
+    animation:seethe calc(2.4s / var(--spd)) ease-in-out infinite;
+    transform-origin:left center;
+  }
+  @keyframes seethe{
+    0%,100%{transform:scaleX(.82)}
+    50%{transform:scaleX(1)}
+  }
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button{
+    cursor:pointer;
+    font:700 12.5px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.1em;
+    padding:12px 16px;
+    border-radius:10px;
+    color:#f5f5f7;
+    background:#20202e;
+    border:1px solid #33334a;
+    transition:transform .12s ease, background .18s ease, border-color .18s ease;
+  }
+  button:hover{background:#2a2a3d;border-color:#4a4a6b}
+  button:active{transform:scale(.96)}
+  button.primary{background:linear-gradient(180deg,var(--red),var(--red-dark));border-color:#ff8a95;color:#fff}
+  button.primary:hover{background:linear-gradient(180deg,#f04a58,#b81c24)}
+
+  .mini-layer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .mini{position:absolute;left:0;animation-name:fly;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform}
+  @keyframes fly{
+    from{transform:translate(-15vw,0) rotate(-6deg)}
+    50%{transform:translate(50vw,-18px) rotate(6deg)}
+    to{transform:translate(115vw,10px) rotate(-4deg)}
+  }
+
+  .float67{
+    position:absolute;
+    font:900 20px/1 ui-monospace,Menlo,monospace;
+    color:var(--yellow);
+    text-shadow:0 0 12px rgba(255,214,10,.6);
+    pointer-events:none;
+    animation:rise 1.5s ease-out forwards;
+  }
+  @keyframes rise{
+    0%{opacity:0;transform:translateY(10px) scale(.6)}
+    25%{opacity:1}
+    100%{opacity:0;transform:translateY(-90px) scale(1.15)}
+  }
+
+  footer{margin-top:6px;color:#5c5c78;font-size:11.5px;text-align:center;line-height:1.6}
+  footer a{color:#8b8ba7}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable mini bird -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="bodyGrad" cx="32%" cy="26%" r="85%">
+      <stop offset="0%" stop-color="#ff8a8a"/>
+      <stop offset="52%" stop-color="#e63946"/>
+      <stop offset="100%" stop-color="#8d1016"/>
+    </radialGradient>
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f77f00"/>
+    </linearGradient>
+    <symbol id="miniBird" viewBox="0 0 100 100">
+      <path d="M18 64 L2 52 L9 70 L-1 76 L19 76 Z" fill="#8d1016"/>
+      <ellipse cx="50" cy="54" rx="33" ry="31" fill="url(#bodyGrad)"/>
+      <ellipse cx="50" cy="70" rx="19" ry="14" fill="#ffe3d3" opacity=".9"/>
+      <ellipse cx="38" cy="43" rx="9.5" ry="10.5" fill="#fff"/>
+      <ellipse cx="62" cy="43" rx="9.5" ry="10.5" fill="#fff"/>
+      <circle cx="40" cy="44" r="4.6" fill="#1b1b1f"/>
+      <circle cx="60" cy="44" r="4.6" fill="#1b1b1f"/>
+      <path d="M26 30 L47 39 L47 45 L26 36 Z" fill="#5c0a10"/>
+      <path d="M74 30 L53 39 L53 45 L74 36 Z" fill="#5c0a10"/>
+      <path d="M47 51 L70 59 L47 63 Z" fill="url(#beakGrad)"/>
+      <path d="M47 63 L66 61.5 L47 72 Z" fill="#e05e00"/>
+      <path d="M40 84 l-5 9 M40 84 l1 9 M40 84 l8 7" stroke="#f77f00" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M58 84 l-5 9 M58 84 l1 9 M58 84 l8 7" stroke="#f77f00" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="mini-layer" id="miniLayer" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="frame">
+    <div class="badge">GIF</div>
+    <div class="loop">LOOP ∞ · 67 FPS</div>
+
+    <div class="hero-wrap" id="heroWrap">
+      <div class="steam" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <svg class="hero-bird" viewBox="0 0 100 100" role="img" aria-label="An extremely angry red bird">
+        <path d="M18 64 L2 52 L9 70 L-1 76 L19 76 Z" fill="#8d1016"/>
+        <ellipse cx="50" cy="54" rx="33" ry="31" fill="url(#bodyGrad)"/>
+        <ellipse cx="50" cy="70" rx="19" ry="14" fill="#ffe3d3" opacity=".9"/>
+
+        <!-- wing -->
+        <path class="wing" d="M17 50 q-9 12 1 21 q9 7 14 -3 q-9 -7 -15 -18 Z" fill="#8d1016" opacity=".95"/>
+
+        <!-- eyes -->
+        <ellipse cx="38" cy="43" rx="9.5" ry="10.5" fill="#fff"/>
+        <ellipse cx="62" cy="43" rx="9.5" ry="10.5" fill="#fff"/>
+        <circle class="pupil" cx="40" cy="44" r="4.6" fill="#1b1b1f"/>
+        <circle class="pupil" cx="60" cy="44" r="4.6" fill="#1b1b1f"/>
+
+        <!-- angry brows -->
+        <path class="brow" d="M26 30 L47 39 L47 45 L26 36 Z" fill="#5c0a10"/>
+        <path class="brow" d="M74 30 L53 39 L53 45 L74 36 Z" fill="#5c0a10"/>
+
+        <!-- beak -->
+        <path d="M47 51 L70 59 L47 63 Z" fill="url(#beakGrad)"/>
+        <path class="beak-clack" d="M47 63 L66 61.5 L47 72 Z" fill="#e05e00"/>
+
+        <!-- feet -->
+        <path d="M40 84 l-5 9 M40 84 l1 9 M40 84 l8 7" stroke="#f77f00" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M58 84 l-5 9 M58 84 l1 9 M58 84 l8 7" stroke="#f77f00" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <h1><span class="num">67</span> angry birds</h1>
+    <p class="sub">He is not upset about the pigs. He is upset about the number. It has been 67 minutes.</p>
+
+    <div class="rage">
+      <div class="row"><span>RAGE LEVEL</span><span>67 / 67</span></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="summon">SUMMON 67</button>
+    <button id="chaos">CHAOS MODE</button>
+    <button id="surge">+67</button>
+  </div>
+
+  <footer>
+    Live CSS/SVG animation, not an actual .gif file — it loops forever instead.<br>
+    Original bird, drawn from scratch. No angry-bird assets were harmed.
+  </footer>
+</main>
+
+<script>
+  const layer = document.getElementById('miniLayer');
+  const heroWrap = document.getElementById('heroWrap');
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  function spawnMini(delayMs){
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('class', 'mini');
+    svg.innerHTML = '<use href="#miniBird"></use>';
+
+    const size = 34 + Math.random() * 46;
+    const dur = 1.6 + Math.random() * 1.8;
+    svg.style.width = size + 'px';
+    svg.style.height = size + 'px';
+    svg.style.top = (Math.random() * 88) + 'vh';
+    svg.style.animationDuration = dur + 's';
+    svg.style.animationDelay = (delayMs || 0) + 'ms';
+
+    svg.addEventListener('animationend', () => svg.remove());
+    layer.appendChild(svg);
+  }
+
+  document.getElementById('summon').addEventListener('click', () => {
+    for (let i = 0; i < 67; i++) spawnMini(i * 55);
+  });
+
+  document.getElementById('surge').addEventListener('click', () => {
+    for (let i = 0; i < 6; i++) spawnMini(i * 90);
+    pop67();
+  });
+
+  let hyper = false;
+  document.getElementById('chaos').addEventListener('click', (e) => {
+    hyper = !hyper;
+    document.body.classList.toggle('hyper', hyper);
+    e.currentTarget.textContent = hyper ? 'CALM DOWN' : 'CHAOS MODE';
+    if (hyper) for (let i = 0; i < 12; i++) spawnMini(i * 70);
+  });
+
+  function pop67(){
+    const el = document.createElement('div');
+    el.className = 'float67';
+    el.textContent = '67';
+    el.style.left = (20 + Math.random() * 60) + '%';
+    el.style.top = (30 + Math.random() * 30) + '%';
+    heroWrap.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+
+  setInterval(pop67, 1400);
+</script>
+</body>
+</html>
