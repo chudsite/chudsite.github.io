@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+out/
+_site/
+.sass-cache/
+.jekyll-cache/
+.DS_Store
+*.log

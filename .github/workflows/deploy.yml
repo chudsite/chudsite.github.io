@@ -1,0 +1,74 @@
+name: Deploy QuickSites
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Comma-separated slugs to rebuild, or ALL for a full rebuild"
+        required: false
+        default: "ALL"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quicksite-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect build toolchains needed
+        id: detect
+        shell: bash
+        run: |
+          needs_node="false"
+          needs_ruby="false"
+          if [ -d sites ]; then
+            if find sites -maxdepth 2 -name package.json -print -quit | grep -q .; then
+              needs_node="true"
+            fi
+            if find sites -maxdepth 2 -name _config.yml -print -quit | grep -q .; then
+              needs_ruby="true"
+            fi
+          fi
+          echo "needs_node=${needs_node}" >> "$GITHUB_OUTPUT"
+          echo "needs_ruby=${needs_ruby}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        if: steps.detect.outputs.needs_node == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Ruby (for Jekyll sites)
+        if: steps.detect.outputs.needs_ruby == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install Jekyll
+        if: steps.detect.outputs.needs_ruby == 'true'
+        shell: bash
+        run: gem install --no-document bundler jekyll
+
+      - name: Build and incrementally sync changed QuickSites to gh-pages
+        shell: bash
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SLUGS: ${{ inputs.slugs }}
+          GITHUB_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          chmod +x .github/scripts/build-and-sync.sh
+          .github/scripts/build-and-sync.sh
