@@ -4,21 +4,39 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- nav shadow ---------- */
+/* ---------- nav shadow + mobile menu ---------- */
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 12);
 onScroll();
 addEventListener('scroll', onScroll, { passive: true });
 
+const burger = document.getElementById('burger');
+const navLinks = $('.nav-links');
+function closeMenu() {
+  navLinks?.classList.remove('is-open');
+  burger?.setAttribute('aria-expanded', 'false');
+}
+burger?.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('is-open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+navLinks?.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-inner')) closeMenu();
+});
+
 /* ---------- scroll reveal ---------- */
-const io = 'IntersectionObserver' in window && !reduce
+const observer = ('IntersectionObserver' in window && !reduce)
   ? new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 })
   : null;
-$$('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+$$('.reveal').forEach((el) => (observer ? observer.observe(el) : el.classList.add('in')));
 
 /* ---------- abbreviation marquee ---------- */
 const ABBR = [
@@ -57,19 +75,20 @@ let region = 'US';
 let hideTimer;
 
 function showTip(btn) {
-  const d = DEFS[btn.dataset.k];
-  if (!d || !tip) return;
+  const def = DEFS[btn.dataset.k];
+  if (!def || !tip) return;
   clearTimeout(hideTimer);
   tipK.textContent = btn.dataset.k === 'slst' ? 'sl st' : btn.dataset.k.toUpperCase();
-  tipN.textContent = d[0];
-  tipD.textContent = d[1];
-  tipR.textContent = region === 'US' ? d[2] : 'You crochet in UK terms — ' + d[2].replace('UK: ', '');
+  tipN.textContent = def[0];
+  tipD.textContent = def[1];
+  tipR.textContent = region === 'US'
+    ? def[2]
+    : 'Crocheting in UK terms · ' + def[2].replace('UK: ', '');
 
   const cr = card.getBoundingClientRect();
   const br = btn.getBoundingClientRect();
   const x = br.left - cr.left + br.width / 2;
   const y = br.top - cr.top;
-  // keep the bubble inside the card horizontally
   const half = tip.offsetWidth / 2;
   const clamped = Math.max(half + 8, Math.min(cr.width - half - 8, x));
   tip.style.left = clamped + 'px';
@@ -94,13 +113,11 @@ $$('.st').forEach((btn) => {
   btn.addEventListener('touchstart', (e) => { e.preventDefault(); showTip(btn); }, { passive: false });
 });
 
-$$('.seg-btn').forEach((b) => {
-  b.addEventListener('click', () => {
+$$('.seg-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
     $$('.seg-btn').forEach((x) => x.classList.remove('is-active'));
-    b.classList.add('is-active');
-    region = b.dataset.region;
-    const active = $('.st:hover') || $('.st:focus-visible');
-    if (active) showTip(active);
+    btn.classList.add('is-active');
+    region = btn.dataset.region;
   });
 });
 card?.addEventListener('mouseleave', () => hideTip(160));
@@ -110,9 +127,9 @@ $$('.chip[data-filter]').forEach((chip) => {
   chip.addEventListener('click', () => {
     $$('.chip[data-filter]').forEach((c) => c.classList.remove('is-active'));
     chip.classList.add('is-active');
-    const f = chip.dataset.filter;
+    const filter = chip.dataset.filter;
     $$('.pcard').forEach((c) => {
-      const show = f === 'all' || c.dataset.status === f;
+      const show = filter === 'all' || c.dataset.status === filter;
       c.classList.toggle('is-hidden', !show);
     });
   });
@@ -130,7 +147,6 @@ function paintCounter(bumpEl) {
   if (!rowNum) return;
   rowNum.textContent = row;
   const pct = Math.min(1, row / GOAL);
-  ringFg.style.strokeDasharray = CIRC;
   ringFg.style.strokeDashoffset = CIRC * (1 - pct);
   ringPct.textContent = Math.round(pct * 100) + '%';
   if (bumpEl && !reduce) {
@@ -171,5 +187,5 @@ $$('a[href^="#"]').forEach((a) => {
   });
 });
 
-/* ---------- keyboard: esc closes tooltip ---------- */
+/* ---------- esc closes tooltip ---------- */
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(0); });
