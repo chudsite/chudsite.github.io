@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooked — a cozy companion for crocheters</title>
+<meta name="description" content="Hover any crochet abbreviation for an instant definition, save pattern pages to a searchable library, and keep your row count — right in Chrome. Free.">
+<meta name="theme-color" content="#EAF4FD">
+<meta property="og:title" content="Hooked — a cozy companion for crocheters">
+<meta property="og:description" content="Hover-to-define stitch abbreviations, a pattern library that actually stays tidy, and a row counter. Free Chrome extension.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/J3XXORa8kZn4uM81X2xYqRqUCPL2SvOm9gv156TkGSALvxinh5Q0J4SkSPnr7j-PUm6rQxsQAtPfA5Dkr_fpqZeRRg=s256">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="bg-wash" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Hooked home">
+      <span class="brand-mark"><img src="https://lh3.googleusercontent.com/J3XXORa8kZn4uM81X2xYqRqUCPL2SvOm9gv156TkGSALvxinh5Q0J4SkSPnr7j-PUm6rQxsQAtPfA5Dkr_fpqZeRRg=s64" alt="" width="32" height="32" loading="eager"></span>
+      <span class="brand-word">Hooked</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#stitch">Stitch Mode</a>
+      <a href="#library">Library</a>
+      <a href="#counter">Row Counter</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" data-store href="https://chromewebstore.google.com/detail/hooked/ooodhkcnfpnokegnhkghnoblcnfbehdg" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" class="chrome-ico" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v6M3.4 17l5.2-3M20.6 17l-5.2-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      Add to Chrome
+    </a>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false" id="burger"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="dot"></span> A cozy companion for crocheters</p>
+      <h1 class="reveal" style="--d:60ms">Crochet patterns,<br>finally <em>untangled</em>.</h1>
+      <p class="lede reveal" style="--d:120ms">
+        Hover any stitch abbreviation for an instant definition. Save the patterns you keep
+        meaning to start. Count your rows without losing your place — all from one little
+        corner of your browser.
+      </p>
+      <div class="hero-cta reveal" style="--d:180ms">
+        <a class="btn btn-lg" data-store href="https://chromewebstore.google.com/detail/hooked/ooodhkcnfpnokegnhkghnoblcnfbehdg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="chrome-ico" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v6M3.4 17l5.2-3M20.6 17l-5.2-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Add to Chrome — free
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#stitch">See it in action</a>
+      </div>
+      <p class="micro reveal" style="--d:240ms">
+        <span>No account</span><span class="sep">·</span><span>Works on any pattern page</span><span class="sep">·</span><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span>
+      </p>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:150ms">
+      <div class="mock-wrap" id="tilt">
+        <div class="mock" role="img" aria-label="The Hooked extension popup showing a pattern library, an active stitch tooltip and a row counter">
+          <div class="mock-head">
+            <div class="mock-id">
+              <img class="mock-icon" src="https://lh3.googleusercontent.com/J3XXORa8kZn4uM81X2xYqRqUCPL2SvOm9gv156TkGSALvxinh5Q0J4SkSPnr7j-PUm6rQxsQAtPfA5Dkr_fpqZeRRg=s64" alt="">
+              <div>
+                <strong>Hooked</strong>
+                <small>ready when you are</small>
+              </div>
+            </div>
+            <div class="switch is-on" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div class="mock-label"><span>Stitch Mode</span><span class="pill-soft">ON</span></div>
+          <p class="mock-pattern">Row 1: ch 3, <span class="hl">dc</span> in 4th ch, *hdc, sc* rep, <span class="hl2">sl st</span> to join.</p>
+
+          <div class="mock-tip">
+            <b>dc</b> <span>double crochet</span>
+            <em>Yarn over, insert hook, pull up a loop — then [yarn over, pull through 2] twice.</em>
+          </div>
+
+          <div class="mock-label"><span>Pattern Library</span><span class="tiny">3 saved</span></div>
+          <ul class="mock-list">
+            <li><span class="sw sw-a"></span><div><b>Cloud Cardigan</b><small>In progress · 12 rows</small></div></li>
+            <li><span class="sw sw-b"></span><div><b>Granny Square Tote</b><small>Queued · 2 tags</small></div></li>
+            <li><span class="sw sw-c"></span><div><b>Ribbed Beanie</b><small>Done · gift for mum</small></div></li>
+          </ul>
+
+          <div class="mock-foot">
+            <span>Row 12</span>
+            <span class="mock-plus" aria-hidden="true">+1</span>
+          </div>
+        </div>
+
+        <div class="float-chip chip-a" aria-hidden="true"><b>sc</b> single crochet</div>
+        <div class="float-chip chip-b" aria-hidden="true"><b>BLO</b> back loops only</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- ============ STITCH MODE ============ -->
+  <section class="section" id="stitch">
+    <div class="section-head">
+      <p class="eyebrow reveal"><span class="num">01</span> Stitch Mode</p>
+      <h2 class="reveal" style="--d:60ms">Every abbreviation,<br>defined on the spot.</h2>
+      <p class="section-sub reveal" style="--d:120ms">Endless stitch terms are hard to keep in your head. Turn Stitch Mode on and hover anything you don't recognise — no new tab, no guessing, no scrolling back up.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-card reveal" id="stitchCard">
+        <div class="demo-top">
+          <span class="tag-mono">pattern.html</span>
+          <div class="seg" role="group" aria-label="Term region">
+            <button class="seg-btn is-active" data-region="US">US terms</button>
+            <button class="seg-btn" data-region="UK">UK terms</button>
+          </div>
+        </div>
+        <h3 class="demo-title">Cloud Cardigan <span class="tiny">Free pattern</span></h3>
+        <div class="demo-body">
+          <p class="pattern">
+            <span class="row-no">Row 7:</span>
+            <button class="st" data-k="ch">ch</button> 2,
+            <button class="st" data-k="dc">dc</button> in first st,
+            *<button class="st" data-k="hdc">hdc</button>,
+            <button class="st" data-k="sc">sc</button> in next 3 sts, rep from * to end,
+            <button class="st" data-k="slst">sl st</button> to join.
+            <span class="count-note">(28 sts)</span>
+          </p>
+          <p class="pattern dim">
+            <span class="row-no">Row 8:</span>
+            <button class="st" data-k="ch">ch</button> 1, turn, work in
+            <button class="st" data-k="blo">BLO</button> only,
+            <button class="st" data-k="sc">sc</button> across. Fasten off.
+          </p>
+          <div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10a3 3 0 0 0 6 0V5a2 2 0 0 1 4 0v10a6 6 0 0 1-12 0V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Hover a highlighted stitch</div>
+        </div>
+        <div class="tip" id="tip" role="tooltip" aria-hidden="true">
+          <div class="tip-head"><b id="tipK">dc</b><span id="tipN">double crochet</span></div>
+          <p id="tipD">Yarn over, insert hook, pull up a loop — then [yarn over, pull through 2] twice.</p>
+          <span class="tip-region" id="tipR">US term</span>
+        </div>
+      </div>
+
+      <ul class="feature-list">
+        <li class="reveal" style="--d:80ms"><span class="fi">✓</span><div><b>Instant, in-page tooltips</b><p>Definitions appear right where the abbreviation sits — never lose the line you were on.</p></div></li>
+        <li class="reveal" style="--d:160ms"><span class="fi">✓</span><div><b>US &amp; UK friendly</b><p>Same stitch, different name. Switch regions and Hooked translates it for you.</p></div></li>
+        <li class="reveal" style="--d:240ms"><span class="fi">✓</span><div><b>One keystroke on, off</b><p><kbd>Ctrl/⌘</kbd><kbd>Shift</kbd><kbd>H</kbd> toggles Stitch Mode on the page, so it stays out of the way when you're not reading.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section class="section section-alt" id="library">
+    <div class="section-head">
+      <p class="eyebrow reveal"><span class="num">02</span> Pattern Library</p>
+      <h2 class="reveal" style="--d:60ms">That one cardigan<br>you keep meaning to start.</h2>
+      <p class="section-sub reveal" style="--d:120ms">Save any pattern page as a card — title, link, status, tags and notes included. Your “someday” pile, finally sortable.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter patterns">
+      <button class="chip is-active" data-filter="all">All</button>
+      <button class="chip" data-filter="queued">Queued</button>
+      <button class="chip" data-filter="wip">In progress</button>
+      <button class="chip" data-filter="done">Done</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+      <article class="pcard reveal" data-status="wip" style="--d:40ms">
+        <div class="pcard-top"><span class="status wip">In progress</span><span class="pcard-src">ribbldesigns.com</span></div>
+        <h3>Cloud Cardigan</h3>
+        <p class="pcard-note">“Sleeves next. 3 skeins of the oat DK — go up a hook size for the body.”</p>
+        <div class="pcard-tags"><span>cardigan</span><span>DK</span><span>gift</span></div>
+        <div class="pcard-foot"><span>Row 12 / 34</span><span class="pcard-bar"><i style="width:35%"></i></span></div>
+      </article>
+
+      <article class="pcard reveal" data-status="queued" style="--d:110ms">
+        <div class="pcard-top"><span class="status queued">Queued</span><span class="pcard-src">hookandtale.co</span></div>
+        <h3>Granny Square Tote</h3>
+        <p class="pcard-note">“Use up the cotton scraps. 6 squares done, 18 to go.”</p>
+        <div class="pcard-tags"><span>bag</span><span>cotton</span><span>scrap-buster</span></div>
+        <div class="pcard-foot"><span>Not started</span><span class="pcard-bar"><i style="width:0%"></i></span></div>
+      </article>
+
+      <article class="pcard reveal" data-status="done" style="--d:180ms">
+        <div class="pcard-top"><span class="status done">Done</span><span class="pcard-src">thewoolpath.com</span></div>
+        <h3>Ribbed Beanie</h3>
+        <p class="pcard-note">“Mum's Christmas present. Brim too tight — add 8 sts next time.”</p>
+        <div class="pcard-tags"><span>hat</span><span>aran</span><span>quick win</span></div>
+        <div class="pcard-foot"><span>Finished · 4 hrs</span><span class="pcard-bar"><i style="width:100%"></i></span></div>
+      </article>
+
+      <article class="pcard reveal" data-status="queued" style="--d:250ms">
+        <div class="pcard-top"><span class="status queued">Queued</span><span class="pcard-src">ravelry.com</span></div>
+        <h3>Sunset Granny Blanket</h3>
+        <p class="pcard-note">“Wedding gift idea. Colour order in the notes app.”</p>
+        <div class="pcard-tags"><span>blanket</span><span>worsted</span><span>2027</span></div>
+        <div class="pcard-foot"><span>Not started</span><span class="pcard-bar"><i style="width:0%"></i></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ COUNTER ============ -->
+  <section class="section" id="counter">
+    <div class="counter-grid">
+      <div class="counter-copy">
+        <p class="eyebrow reveal"><span class="num">03</span> Row Counter</p>
+        <h2 class="reveal" style="--d:60ms">Put the pencil down.</h2>
+        <p class="section-sub reveal" style="--d:120ms">Every work-in-progress keeps its own count, so you can close the tab, come back tomorrow, and pick up at row 13 like you never left.</p>
+        <ul class="feature-list tight">
+          <li class="reveal" style="--d:180ms"><span class="fi">✓</span><div><b>Per-project counts</b><p>One number per WIP — no more sticky notes on the arm of the sofa.</p></div></li>
+          <li class="reveal" style="--d:240ms"><span class="fi">✓</span><div><b>Nothing to remember</b><p>Counts are saved as you go. Close everything, they'll still be there.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="counter-card reveal" style="--d:120ms">
+        <div class="cc-head">
+          <div><small>Cloud Cardigan</small><h3>Row <span id="rowNum">12</span></h3></div>
+          <span class="pill-soft">WIP</span>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-label"><b id="ringPct">35%</b><span>of 34 rows</span></div>
+        </div>
+        <div class="cc-controls">
+          <button class="round" id="minus" aria-label="One row fewer">−</button>
+          <button class="cc-main" id="plus">+ 1 row</button>
+          <button class="round ghost" id="reset" aria-label="Reset counter">↺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="section section-alt how">
+    <div class="section-head center">
+      <p class="eyebrow reveal"><span class="num">04</span> Getting started</p>
+      <h2 class="reveal" style="--d:60ms">Set up in less time<br>than a foundation chain.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal" style="--d:60ms"><span class="step-n">1</span><h3>Install</h3><p>Add Hooked from the Chrome Web Store. No account, no setup wizard.</p></li>
+      <li class="reveal" style="--d:140ms"><span class="step-n">2</span><h3>Open a pattern</h3><p>Stitch Mode is already on. Hover any abbreviation and keep reading.</p></li>
+      <li class="reveal" style="--d:220ms"><span class="step-n">3</span><h3>Save the ones you love</h3><p>Click the icon, save the page, add tags — then start counting rows.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="section-head center">
+      <p class="eyebrow reveal"><span class="num">05</span> Questions</p>
+      <h2 class="reveal" style="--d:60ms">Good to know</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Is Hooked free?</summary>
+        <p>Yes — free to install and free to use. There's no account, no paywall and no upsell.</p>
+      </details>
+      <details>
+        <summary>Does Stitch Mode work on every pattern site?</summary>
+        <p>It runs on any page you can open in Chrome, so Ravelry, blogs, PDFs opened in the browser and that random 2009 forum pattern are all fair game. Toggle it on or off with <kbd>Ctrl/⌘</kbd><kbd>Shift</kbd><kbd>H</kbd>.</p>
+      </details>
+      <details>
+        <summary>I crochet in UK terms. Will it still help?</summary>
+        <p>Yes. The region setting changes which name and definition you get — so a US <em>dc</em> reads as a UK <em>tr</em>, and so on.</p>
+      </details>
+      <details>
+        <summary>Where is my pattern library stored?</summary>
+        <p>In your browser, by the extension itself. Your saved patterns, tags and notes aren't uploaded anywhere, and there's nothing to log into.</p>
+      </details>
+      <details>
+        <summary>Does it work on Chrome for phones?</summary>
+        <p>Chrome extensions live on desktop, so Hooked is for Chrome (and Chromium-based browsers) on your computer.</p>
+      </details>
+      <details>
+        <summary>Will it slow down the pages I visit?</summary>
+        <p>It's a tiny extension — under 2 MB — that only reads the page when Stitch Mode is on. Your pattern pages load as normal.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="finale">
+    <div class="finale-card reveal">
+      <div class="finale-yarn" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><path d="M20 140c30-60 60 20 90-30s40-40 70-30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/></svg>
+      </div>
+      <img class="finale-icon" src="https://lh3.googleusercontent.com/J3XXORa8kZn4uM81X2xYqRqUCPL2SvOm9gv156TkGSALvxinh5Q0J4SkSPnr7j-PUm6rQxsQAtPfA5Dkr_fpqZeRRg=s128" alt="Hooked icon" width="64" height="64">
+      <h2>Grab some yarn, a hook,<br>and that bookmarked pattern.</h2>
+      <p>Happy crocheting.</p>
+      <a class="btn btn-lg light" data-store href="https://chromewebstore.google.com/detail/hooked/ooodhkcnfpnokegnhkghnoblcnfbehdg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="chrome-ico" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v6M3.4 17l5.2-3M20.6 17l-5.2-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Add to Chrome — free
+      </a>
+      <span class="finale-meta">v0.1.0 · English · under 2 MB</span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="https://lh3.googleusercontent.com/J3XXORa8kZn4uM81X2xYqRqUCPL2SvOm9gv156TkGSALvxinh5Q0J4SkSPnr7j-PUm6rQxsQAtPfA5Dkr_fpqZeRRg=s64" alt="" width="26" height="26">
+      <span>Hooked</span>
+    </div>
+    <p class="foot-note">Made for crocheters, by a crocheter.</p>
+    <div class="foot-links">
+      <a data-store href="https://chromewebstore.google.com/detail/hooked/ooodhkcnfpnokegnhkghnoblcnfbehdg" target="_blank" rel="noopener">Chrome Web Store</a>
+      <a href="#stitch">Stitch Mode</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
