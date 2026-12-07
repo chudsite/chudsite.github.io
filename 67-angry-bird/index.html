@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>67 Angry Birds — the gif that gets closer</title>
-<meta name="description" content="A two second angry bird gif, rebuilt in canvas. One rule: every loop he gets closer. 67 passes until he notices you.">
+<meta name="description" content="A two second angry bird gif, rebuilt in canvas. Every loop he gets closer. And now the loop is shared: anyone in the room can break it.">
 <meta name="theme-color" content="#0a0708">
 <style>
   :root{
@@ -59,6 +59,11 @@
   .scan{position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;opacity:.5}
   .vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 100% at 50% 46%,transparent 44%,rgba(0,0,0,.5) 100%);box-shadow:inset 0 0 70px rgba(0,0,0,.7)}
 
+  .toasts{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:78%}
+  .toast{background:rgba(12,6,8,.85);border:1px solid rgba(255,120,90,.3);border-left:2px solid var(--red);border-radius:7px;padding:7px 10px;font:600 10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#ffd9d4;animation:toastIn .25s ease both;backdrop-filter:blur(6px)}
+  .toast.out{opacity:0;transition:opacity .45s ease}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
   .seek{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0c0909;border-top:1px solid rgba(52,38,43,.6)}
   .tc{font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--dim);font-variant-numeric:tabular-nums}
   .track{flex:1;height:4px;border-radius:99px;background:#291c20;overflow:hidden}
@@ -73,7 +78,33 @@
   .btn[aria-pressed="true"]{border-color:rgba(255,183,3,.55);color:var(--gold)}
   .hint{margin:10px 2px 0;font:500 10.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 
-  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:26px}
+  /* ---------- shared room ---------- */
+  .room{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#160f12,#0e0a0b);padding:16px}
+  .room-top{display:flex;align-items:center;gap:9px;font:700 10.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#c9b7b3}
+  .room-top .dot{width:7px;height:7px;border-radius:50%;background:#3a2a2e;flex:0 0 auto}
+  .room.on .dot{background:#38d17a;box-shadow:0 0 10px rgba(56,209,122,.8);animation:pdot2 2s ease-in-out infinite}
+  @keyframes pdot2{0%,100%{opacity:1}50%{opacity:.45}}
+  .watching{margin-left:auto;color:#8d7a7e;font-weight:500;letter-spacing:.12em}
+  .room-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .room-stats div{border:1px solid rgba(52,38,43,.85);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.015)}
+  .room-stats b{display:block;font:700 20px/1.1 var(--mono);color:#ffe3d8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .room-stats span{display:block;margin-top:5px;font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .poll{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(52,38,43,.85)}
+  .poll-q{margin:0 0 10px;font:700 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .poll-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{cursor:pointer;text-align:left;background:#1a1215;border:1px solid #3b2b30;border-radius:9px;padding:10px 11px 11px;color:#e8dbd7;font:600 11.5px/1.35 var(--mono);letter-spacing:.01em;transition:border-color .15s,background .15s,transform .1s}
+  .opt:hover{border-color:#5b4340;background:#221619}
+  .opt:active{transform:scale(.985)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .pct{color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums}
+  .opt .bar{display:block;height:3px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+  .opt .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--ember));transition:width .5s ease}
+  .opt.voted{border-color:rgba(255,59,48,.55);background:rgba(255,59,48,.09)}
+  .opt.voted .pct{color:#ffd9d4}
+  .poll-note{margin:10px 0 0;font:500 10px/1.6 var(--mono);letter-spacing:.08em;color:#6e5b60}
+
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}
   .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#150f11,#0d090a);padding:18px 18px 20px}
   .card h2{margin:0 0 12px;font:700 10.5px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
   .card p{margin:0 0 12px;color:#c8b6b2;font-size:14px;line-height:1.72}
@@ -90,7 +121,6 @@
   #log li:last-child{border-bottom:none}
   #log .n{flex:0 0 34px;color:var(--gold);letter-spacing:.04em}
   #log .txt{color:#c3b0ac}
-  #log li.live .txt{color:#ffd9d4}
 
   .player.finale{position:fixed;inset:0;z-index:90;margin:0;border-radius:0;border:none;display:flex;flex-direction:column;background:#000;box-shadow:none}
   .player.finale .chrome,.player.finale .seek,.player.finale .controls{display:none}
@@ -115,10 +145,14 @@
     .chrome-r .fps{display:none}
     .controls .btn{flex:1 1 auto}
     #log{max-height:230px}
+    .poll-opts{grid-template-columns:1fr}
+    .room-stats b{font-size:17px}
+    .room-stats span{font-size:8.5px;letter-spacing:.08em}
   }
 
   @media (prefers-reduced-motion: reduce){
     .rec{animation:none}
+    .room.on .dot{animation:none}
   }
 </style>
 </head>
@@ -136,11 +170,11 @@
   <section class="hero">
     <p class="kicker">remaster · pass 67</p>
     <h1>67 <em>Angry</em> Birds</h1>
-    <p class="lede">You dropped a two-second gif of one furious bird. I rebuilt it in canvas and gave it a single rule: <b>every loop, he gets closer.</b> Same bird, same 2.4 seconds, same terrible mood. Sixty-seven passes until he is near enough to notice you.</p>
+    <p class="lede">You dropped a two-second gif of one furious bird. I rebuilt it in canvas with one rule: <b>every loop, he gets closer.</b> Then I made the loop public. Everyone on this page is watching the same bird, and <b>anyone can break it for everyone else.</b></p>
     <div class="tags">
       <span class="tag">not a .gif file</span>
       <span class="tag">canvas 2d</span>
-      <span class="tag hot">gets closer</span>
+      <span class="tag hot">shared loop</span>
       <span class="tag">67 passes</span>
     </div>
   </section>
@@ -159,11 +193,12 @@
       <canvas id="scene" role="img" aria-label="A cartoon red bird inside a fake GIF player, getting closer to the camera"></canvas>
       <div class="scan"></div>
       <div class="vig"></div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
 
       <div class="finale-cap" id="finaleCap">
         <div class="fc-kicker">pass 67</div>
         <h2>He is not in the gif anymore</h2>
-        <p>Two seconds. Sixty-seven loops. You could have closed the tab at any point.</p>
+        <p id="capLine">Two seconds. Sixty-seven loops. You could have closed the tab at any point.</p>
         <button class="btn primary" id="rewind">Put him back</button>
       </div>
     </div>
@@ -184,6 +219,37 @@
   </section>
 
   <p class="hint">Tap the bird to poke him · space = poke · esc = put him back</p>
+
+  <section class="room" id="roomCard" aria-label="Shared room">
+    <div class="room-top">
+      <span class="dot"></span><span>The room</span>
+      <span class="watching" id="watching">connecting…</span>
+    </div>
+    <div class="room-stats">
+      <div><b id="statPasses">—</b><span>collective passes</span></div>
+      <div><b id="statPokes">—</b><span>pokes</span></div>
+      <div><b id="statBreaks">—</b><span>loop breaks</span></div>
+    </div>
+    <div class="poll">
+      <p class="poll-q">What did you see?</p>
+      <div class="poll-opts" id="pollOpts">
+        <button class="opt" type="button" data-choice="looked">
+          <span class="opt-top"><span>He looked at me</span><span class="pct" data-pct="looked">0%</span></span>
+          <span class="bar"><i data-bar="looked"></i></span>
+        </button>
+        <button class="opt" type="button" data-choice="blinked">
+          <span class="opt-top"><span>I blinked first</span><span class="pct" data-pct="blinked">0%</span></span>
+          <span class="bar"><i data-bar="blinked"></i></span>
+        </button>
+        <button class="opt" type="button" data-choice="back">
+          <span class="opt-top"><span>Put him back</span><span class="pct" data-pct="back">0%</span></span>
+          <span class="bar"><i data-bar="back"></i></span>
+        </button>
+      </div>
+      <p class="poll-note" id="pollNote">Anonymous votes, shared with everyone in the room.</p>
+    </div>
+  </section>
+
   <p class="no-canvas">Your browser refused the canvas. The bird is furious about this.</p>
 
   <section class="grid">
@@ -197,7 +263,8 @@
       <div class="step"><i>36</i><span>Frames start getting eaten by compression.</span></div>
       <div class="step"><i>55</i><span>A third wing. Do not ask about the third wing.</span></div>
       <div class="step"><i>67</i><span>The loop breaks. He is close enough to look back.</span></div>
-      <p>Everything is drawn live: no gif, no video, no images. Just a canvas and a bird with a grudge.</p>
+      <div class="step"><i>✦</i><span><b>Anyone</b> in the room can break it first. Watch for the toast.</span></div>
+      <p>Everything is drawn live: no gif, no video, no images. Just a canvas, a bird with a grudge, and a shared counter.</p>
     </div>
 
     <div class="card log-card">
@@ -211,13 +278,14 @@
 <footer>
   <b>67 Angry Birds</b> — a chudsite remaster<br>
   Not a real GIF. Every frame is rendered in your browser, which is somehow worse.<br>
-  No birds were harmed. Several were annoyed.
+  Passes, pokes and loop breaks are shared. Votes are anonymous.
 </footer>
 
 <noscript>
   <p style="text-align:center;padding:30px;color:#cbb8b4">This page draws its bird with JavaScript. Turn it on and he will start looping.</p>
 </noscript>
 
+<script src="https://api.chudsite.workers.dev/sdk.js"></script>
 <script>
 (function(){
   'use strict';
@@ -239,7 +307,7 @@
   var W = 1, H = 1, DPR = 1, BX = 0, BY = 0, BK = 1, LOOK = {x:0, y:0};
   var px = 0, py = 0, hasPointer = false;
 
-  var S = { t:0, clock:0, loop:1, paused:false, mode:'loop', boost:0, lunge:0, finaleT:0, sound:false, logged:{} };
+  var S = { t:0, clock:0, loop:1, paused:false, mode:'loop', boost:0, lunge:0, finaleT:0, sound:false, logged:{}, brokeBy:'you' };
 
   var steam = [], embers = [], floats = [], bits = [], rings = [], cracks = null;
 
@@ -258,6 +326,212 @@
     [63, 'the glass is cracking. keep watching.'],
     [67, 'pass 67. he stopped looping.']
   ];
+
+  /* ---------------- shared room ---------------- */
+
+  var DB = null, ROOM = null;
+  var NICK = 'anon-' + Math.random().toString(36).slice(2, 6);
+  var LIVE = { on:false, failed:false, watching:0, passes:0, pokes:0, breaks:0, votes:{looked:0, blinked:0, back:0}, voted:false };
+  var lastRemotePoke = 0, lastRemoteBreak = 0;
+
+  function num(v){
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function fmtNum(v){
+    var n = num(v);
+    if(n >= 1000000) return (n / 1000000).toFixed(n >= 10000000 ? 0 : 1) + 'M';
+    if(n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'K';
+    return String(Math.round(n));
+  }
+
+  function paintLive(){
+    var p = $('statPasses'), k = $('statPokes'), b = $('statBreaks');
+    if(p) p.textContent = fmtNum(LIVE.passes);
+    if(k) k.textContent = fmtNum(LIVE.pokes);
+    if(b) b.textContent = fmtNum(LIVE.breaks);
+
+    var card = $('roomCard');
+    if(card) card.classList.toggle('on', !!LIVE.on);
+
+    var w = $('watching');
+    if(w){
+      if(LIVE.watching > 0) w.textContent = LIVE.watching + ' watching';
+      else if(LIVE.on) w.textContent = 'live';
+      else if(LIVE.failed) w.textContent = 'room offline';
+      else w.textContent = 'connecting…';
+    }
+
+    var total = LIVE.votes.looked + LIVE.votes.blinked + LIVE.votes.back;
+    var keys = ['looked', 'blinked', 'back'];
+    for(var i = 0; i < keys.length; i++){
+      var key = keys[i];
+      var pct = total ? Math.round(LIVE.votes[key] / total * 100) : 0;
+      var bar = document.querySelector('[data-bar="' + key + '"]');
+      var lab = document.querySelector('[data-pct="' + key + '"]');
+      if(bar) bar.style.width = pct + '%';
+      if(lab) lab.textContent = pct + '%';
+    }
+  }
+
+  function presenceCount(p){
+    if(!p) return 0;
+    if(typeof p.count === 'number') return p.count;
+    if(typeof p.watching === 'number') return p.watching;
+    if(Array.isArray(p.clients)) return p.clients.length;
+    if(Array.isArray(p.peers)) return p.peers.length;
+    if(Array.isArray(p.members)) return p.members.length;
+    if(p.presence){
+      if(typeof p.presence.count === 'number') return p.presence.count;
+      if(Array.isArray(p.presence)) return p.presence.length;
+    }
+    return 0;
+  }
+
+  async function pullStats(){
+    if(!DB) return;
+    try{
+      var e = await DB.kv.all();
+      if(e && typeof e === 'object'){
+        LIVE.passes = num(e.passes);
+        LIVE.pokes = num(e.pokes);
+        LIVE.breaks = num(e.breaks);
+        LIVE.votes.looked = num(e.vote_looked);
+        LIVE.votes.blinked = num(e.vote_blinked);
+        LIVE.votes.back = num(e.vote_back);
+        LIVE.on = true;
+        LIVE.failed = false;
+        paintLive();
+      }
+    }catch(err){}
+  }
+
+  function bumpStat(key, field){
+    if(field && LIVE[field] != null){
+      LIVE[field] += 1;
+      paintLive();
+    }
+    if(!DB) return;
+    DB.kv.incr(key, 1).then(function(v){
+      var n = num(v);
+      if(field && n > 0){
+        LIVE[field] = n;
+        paintLive();
+      }
+    }).catch(function(){});
+  }
+
+  function toast(text){
+    var box = $('toasts');
+    if(!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = text;
+    box.appendChild(el);
+    while(box.children.length > 3) box.removeChild(box.firstChild);
+    window.setTimeout(function(){ el.className = 'toast out'; }, 2400);
+    window.setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 2950);
+  }
+
+  function remotePoke(payload){
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if(now - lastRemotePoke < 900) return;
+    lastRemotePoke = now;
+    addRing(BX, BY, 34 * BK);
+    for(var i = 0; i < 3; i++) addBit();
+    S.boost = Math.min(45, S.boost + 4);
+    var who = (payload && typeof payload.name === 'string') ? payload.name.slice(0, 14) : 'someone';
+    toast(who + ' poked him');
+  }
+
+  function remoteBreak(){
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    if(now - lastRemoteBreak < 15000) return;
+    lastRemoteBreak = now;
+    if(S.mode === 'finale') return;
+    toast('someone else broke the loop');
+    window.setTimeout(function(){
+      if(S.mode !== 'finale') enterFinale(true);
+    }, 700);
+  }
+
+  function markVote(choice){
+    var opts = document.querySelectorAll('.opt');
+    for(var i = 0; i < opts.length; i++){
+      var on = opts[i].getAttribute('data-choice') === choice;
+      opts[i].classList.toggle('voted', on);
+      opts[i].disabled = true;
+    }
+  }
+
+  function vote(choice){
+    if(LIVE.voted) return;
+    if(choice !== 'looked' && choice !== 'blinked' && choice !== 'back') return;
+    LIVE.voted = true;
+    LIVE.votes[choice] += 1;
+    try{ localStorage.setItem('chud67vote', choice); }catch(e){}
+    markVote(choice);
+    paintLive();
+    var note = $('pollNote');
+    if(note) note.textContent = LIVE.on ? 'Vote locked. Counted for the whole room.' : 'Vote locked on this device. The room is offline.';
+    if(DB) DB.kv.incr('vote_' + choice, 1).catch(function(){});
+  }
+
+  function initBackend(){
+    if(!window.ChudBackend || typeof window.ChudBackend.init !== 'function'){
+      LIVE.failed = true;
+      paintLive();
+      return;
+    }
+    try{
+      DB = window.ChudBackend.init('67-angry-bird');
+    }catch(e){
+      LIVE.failed = true;
+      paintLive();
+      return;
+    }
+    pullStats();
+    window.setInterval(pullStats, 12000);
+
+    try{
+      ROOM = DB.room('theatre', { name: NICK });
+      ROOM.on('open', function(){
+        LIVE.on = true;
+        paintLive();
+      });
+      ROOM.on('welcome', function(p){
+        LIVE.on = true;
+        LIVE.watching = Math.max(1, presenceCount(p));
+        paintLive();
+      });
+      ROOM.on('presence', function(p){
+        LIVE.on = true;
+        LIVE.watching = presenceCount(p);
+        paintLive();
+      });
+      ROOM.on('event:poke', function(msg){
+        remotePoke(msg && msg.payload);
+      });
+      ROOM.on('event:break', function(){
+        remoteBreak();
+      });
+      ROOM.on('close', function(){
+        LIVE.on = false;
+        LIVE.watching = 0;
+        paintLive();
+      });
+    }catch(e){}
+
+    window.setTimeout(function(){
+      if(!LIVE.on){
+        LIVE.failed = true;
+        paintLive();
+      }
+    }, 8000);
+  }
+
+  /* ---------------- sizing / input ---------------- */
 
   function resize(){
     var r = viewport.getBoundingClientRect();
@@ -280,6 +554,8 @@
     py = e.clientY - r.top;
     hasPointer = true;
   }, {passive:true});
+
+  /* ---------------- audio ---------------- */
 
   var AC = null;
   function ensureAudio(){
@@ -379,7 +655,8 @@
     updateBadge();
     syncLog();
     addRing(BX, BY, 40 * BK);
-    if(S.loop >= 67) enterFinale();
+    bumpStat('passes', 'passes');
+    if(S.loop >= 67) enterFinale(false);
   }
 
   function addSteam(){
@@ -1108,15 +1385,31 @@
     addRing(BX, BY, 40 * BK);
     for(var i = 0; i < 5; i++) addBit();
     addFloat('+9', BX + (Math.random() - 0.5) * 120 * BK, BY - 60 * BK, 'rgba(255,140,120,.95)', 20);
+    bumpStat('pokes', 'pokes');
+    if(ROOM){ try{ ROOM.send('poke', { name: NICK }); }catch(e){} }
   }
 
-  function enterFinale(){
+  function enterFinale(remote){
     if(S.mode === 'finale') return;
     S.mode = 'finale';
     S.finaleT = 0;
+    S.brokeBy = remote ? 'someone' : 'you';
     if(S.loop < 67){ S.loop = 67; }
     updateBadge();
     syncLog();
+
+    var line = $('capLine');
+    if(line){
+      line.textContent = remote
+        ? 'Someone else broke the loop. You were only watching. That is somehow worse.'
+        : 'Two seconds. Sixty-seven loops. You could have closed the tab at any point.';
+    }
+
+    if(!remote){
+      bumpStat('breaks', 'breaks');
+      if(ROOM){ try{ ROOM.send('break', {}); }catch(e){} }
+    }
+
     player.classList.add('finale');
     document.body.classList.add('lock');
     makeCracks();
@@ -1162,7 +1455,7 @@
 
   $('poke').addEventListener('click', poke);
   $('ff').addEventListener('click', fastForward);
-  $('break').addEventListener('click', enterFinale);
+  $('break').addEventListener('click', function(){ enterFinale(false); });
 
   $('rewind').addEventListener('click', function(e){
     e.stopPropagation();
@@ -1184,6 +1477,24 @@
       squawk();
     }
   });
+
+  (function(){
+    var opts = document.querySelectorAll('.opt');
+    for(var i = 0; i < opts.length; i++){
+      opts[i].addEventListener('click', function(){
+        vote(this.getAttribute('data-choice'));
+      });
+    }
+    try{
+      var saved = localStorage.getItem('chud67vote');
+      if(saved === 'looked' || saved === 'blinked' || saved === 'back'){
+        LIVE.voted = true;
+        markVote(saved);
+        var note = $('pollNote');
+        if(note) note.textContent = 'You already voted. The room remembers.';
+      }
+    }catch(e){}
+  })();
 
   viewport.addEventListener('pointerdown', function(e){
     var t = e.target;
@@ -1235,6 +1546,8 @@
   resize();
   updateBadge();
   syncLog();
+  paintLive();
+  initBackend();
 
   window.requestAnimationFrame(function(t){
     last = t;
