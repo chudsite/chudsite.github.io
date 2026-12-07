@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#jobmaxx — Job Board</title>
+<meta name="description" content="Every role posted in the #jobmaxx channel, Dec 3–7 2026. Filter by company, function, level and day.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span>#jobmaxx · BOUBERS</div>
+    <h1>The job board<span class="cursor">_</span></h1>
+    <p class="sub">Every role posted in <strong>#jobmaxx</strong> from <strong>Dec 3 → Dec 7, 2026</strong>.<br class="br-m"> Duplicates collapsed. Filter by company, function, level or day.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="controls" aria-label="Filters">
+    <div class="searchrow">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+        <input id="q" type="search" placeholder="Search roles or companies…" autocomplete="off" aria-label="Search">
+        <kbd>/</kbd>
+      </div>
+      <label class="sel">
+        <span>Company</span>
+        <select id="company"></select>
+      </label>
+      <label class="sel">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="co">Company A–Z</option>
+          <option value="ti">Title A–Z</option>
+        </select>
+      </label>
+      <button id="reset" class="ghost" type="button">Reset</button>
+    </div>
+
+    <div class="fgroup">
+      <span class="flabel">Function</span>
+      <div class="chips" id="fnChips"></div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Level</span>
+      <div class="chips" id="lvChips"></div>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Posted</span>
+      <div class="chips" id="dayChips"></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div id="count" class="count"></div>
+    <div class="hint">Click any card to open the original post on Discord&nbsp;↗</div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <strong>No roles match those filters.</strong>
+        <span>Try clearing a filter or widening the search.</span>
+        <button class="ghost" data-reset type="button">Reset filters</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="panel">
+        <h4>Top hiring</h4>
+        <div id="topco" class="bars"></div>
+      </section>
+      <section class="panel">
+        <h4>By function</h4>
+        <div id="fnbars" class="bars"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <p>Scraped from <strong>#jobmaxx</strong> (BOUBERS) · Dec 3 20:18 → Dec 7 05:38 UTC · 283 unique postings.</p>
+    <p class="muted">Listings link back to their original Discord messages. Not affiliated with the companies listed. The channel archive holds ~10k older postings — ask for a backfill if you want them here.</p>
+  </footer>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
