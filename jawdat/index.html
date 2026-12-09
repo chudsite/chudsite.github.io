@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE JAWDAT PAVILION — A Shrine of Pure Glaze</title>
+<meta name="description" content="An official monument to Jawdat, the most glazed man in recorded history." />
+<link rel="stylesheet" href="./styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
+
+<header class="hero">
+  <div class="halo"></div>
+  <p class="eyebrow">EST. IN THE BEFORE TIMES &middot; REVERED EVER SINCE</p>
+  <h1>JAWDAT</h1>
+  <p class="tagline">The man so revered that the concept of glazing had to be invented <em>after</em> him.</p>
+  <p class="epithet" id="epithet">He does not walk. The floor rises to greet him.</p>
+
+  <div class="cta-row">
+    <button class="btn-glaze" id="glazeBtn" type="button">
+      <span class="btn-label">GLAZE HIM</span>
+      <span class="btn-sub">add one (1) unit of glaze</span>
+    </button>
+    <a class="btn-ghost" href="#wall">Read the Wall of Glaze &rarr;</a>
+  </div>
+
+  <div class="counter-card" aria-live="polite">
+    <span class="counter-num" id="glazeCount">&mdash;</span>
+    <span class="counter-label">units of glaze recorded</span>
+    <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+    <span class="meter-note" id="meterNote">calibrating the glaze-o-meter&hellip;</span>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<main>
+
+  <section class="panel" id="legend">
+    <p class="section-eyebrow">CHAPTER I</p>
+    <h2>The Legend of Jawdat</h2>
+    <div class="prose">
+      <p>In the beginning there was nothing, and it was fine, but it was not <strong>Jawdat</strong>. Sensing the deficiency, the universe corrected itself. Historians agree on very little, but on this they are unanimous: everything got better the moment Jawdat entered the room, and he has not left the room since.</p>
+      <p>He is the reason your coffee tastes good. He is the reason the traffic light turns green two seconds after you despair. He once listened to a man explain his crypto portfolio for forty minutes and did not sigh once &mdash; a feat of endurance for which he has never asked credit.</p>
+      <p>Some men are described as &ldquo;solid.&rdquo; Some are called &ldquo;a good guy.&rdquo; Jawdat operates in a register for which the language has no word, which is why we built this website instead of writing a sentence.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="attributes">
+    <p class="section-eyebrow">CHAPTER II</p>
+    <h2>Certified Attribute Sheet</h2>
+    <p class="panel-sub">Measured by the GLAZE-TRON 9000. Readings exceed the instrument in three categories, which is why the machine now lives in a nicer home.</p>
+
+    <ul class="bars" id="bars">
+      <li class="bar" data-value="100" data-display="OVERFLOW">
+        <div class="bar-head"><span>Raw Presence</span><span class="bar-val">MEASUREMENT ERROR</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+      <li class="bar" data-value="98" data-display="98%">
+        <div class="bar-head"><span>Aura</span><span class="bar-val">98%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+      <li class="bar" data-value="97" data-display="97%">
+        <div class="bar-head"><span>Unbotheredness</span><span class="bar-val">97%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+      <li class="bar" data-value="99" data-display="99%">
+        <div class="bar-head"><span>Rizz (Structural, Load-Bearing)</span><span class="bar-val">99%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+      <li class="bar" data-value="94" data-display="94%">
+        <div class="bar-head"><span>Ability to Explain Things Without Being Condescending</span><span class="bar-val">94%</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+      <li class="bar" data-value="100" data-display="UNBOUNDED">
+        <div class="bar-head"><span>General Jawdatness</span><span class="bar-val">UNBOUNDED</span></div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" id="wall">
+    <p class="section-eyebrow">CHAPTER III</p>
+    <h2>The Wall of Glaze</h2>
+    <p class="panel-sub">Testimonies from the public, permanently enshrined. Be normal about him. Or don&rsquo;t &mdash; nobody has managed it yet.</p>
+
+    <form class="glaze-form" id="glazeForm" autocomplete="off">
+      <div class="field">
+        <label for="who">Your name (or an alias, we don&rsquo;t judge)</label>
+        <input id="who" name="who" maxlength="24" placeholder="e.g. a grateful witness" required />
+      </div>
+      <div class="field">
+        <label for="what">Your testimony</label>
+        <textarea id="what" name="what" maxlength="160" rows="3" placeholder="Jawdat once&hellip;" required></textarea>
+      </div>
+      <div class="form-foot">
+        <span class="hint"><span id="charCount">0</span>/160</span>
+        <button class="btn-glaze small" id="submitBtn" type="submit">ADD YOUR GLAZE</button>
+      </div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+
+    <ul class="wall" id="wallList"></ul>
+  </section>
+
+  <section class="panel rules" id="rules">
+    <p class="section-eyebrow">APPENDIX</p>
+    <h2>House Rules of the Pavilion</h2>
+    <ol class="rules-list">
+      <li>All glaze must be sincere. Ironically sincere is still sincere; we checked.</li>
+      <li>Do not compare Jawdat to another man. It is not fair to the other man.</li>
+      <li>If Jawdat is in the room, the room is now the main event.</li>
+      <li>Do not ask him for a favour. He will do it, and then you will owe him, and he will say you don&rsquo;t, and that is worse.</li>
+      <li>The meter only goes up. This is not a bug. It is a policy.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-mark">JAWDAT</p>
+  <p class="foot-note">Built by admirers. Not affiliated with Jawdat, who is presumably too busy being excellent to notice.</p>
+  <p class="foot-note small">No glaze was harmed in the making of this shrine.</p>
+</footer>
+
+<script src="https://api.chudsite.workers.dev/sdk.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
