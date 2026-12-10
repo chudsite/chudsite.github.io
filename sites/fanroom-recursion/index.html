@@ -13,31 +13,24 @@ h1{font-size:19px;margin:0 0 6px}p{color:var(--dim);font-size:13px;line-height:1
 #hero{max-width:1120px;margin:0 auto 18px}
 #hero img{width:100%;border-radius:10px;display:block;background:#000}
 #hero .cap{font-size:12px;color:var(--dim);padding-top:6px}
-.grid{max-width:1120px;margin:0 auto;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid{max-width:1120px;margin:0 auto;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 figure{margin:0;background:#14141a;border:1px solid #22222c;border-radius:8px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
 figcaption{padding:6px 8px;font-size:11px;color:var(--dim)}
 </style>
 </head>
 <body>
-<header>
-<h1>recursion chain</h1>
-<p id="sub"></p>
-</header>
+<header><h1>recursion chain</h1><p id="sub"></p></header>
 <div id="hero"></div>
 <div class="grid" id="grid"></div>
 <script>
-var LAST = 38;
+var LAST = 48;
 var pad = function(n){ return String(n).padStart(2,'0'); };
 var src = function(n){ return './assets/gen' + pad(n) + '.jpg'; };
-document.getElementById('sub').textContent = 'Pass 1 stripped the furniture from the original photo. Every pass after that feeds the previous pass straight back into FLUX.2 Klein 4B via image-to-image. Current tip: pass ' + LAST + ' (' + (LAST-1) + ' recursions deep).';
+document.getElementById('sub').textContent = 'Pass 1 stripped the furniture from the original photo; every pass after feeds the previous pass back into FLUX.2 Klein 4B via image-to-image. Tip: pass ' + LAST + ' (' + (LAST-1) + ' recursions deep).';
 document.getElementById('hero').innerHTML = '<img src="' + src(LAST) + '" alt="pass ' + LAST + '"><div class="cap">pass ' + LAST + ' — current tip</div>';
 var g = document.getElementById('grid');
-for (var i = 1; i <= LAST; i++) {
-  var f = document.createElement('figure');
-  f.innerHTML = '<img loading="lazy" src="' + src(i) + '" alt="pass ' + i + '"><figcaption>pass ' + i + '</figcaption>';
-  g.appendChild(f);
-}
+for (var i = 1; i <= LAST; i++) { var f = document.createElement('figure'); f.innerHTML = '<img loading="lazy" src="' + src(i) + '" alt="pass ' + i + '"><figcaption>pass ' + i + '</figcaption>'; g.appendChild(f); }
 </script>
 </body>
 </html>
