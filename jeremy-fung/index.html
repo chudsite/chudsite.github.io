@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JEREMY FUNG — MIDNIGHT METROPOLIS</title>
+<meta name="description" content="The official municipal monument to Jeremy Fung: the most glazed man in the skyline. District 07, open 24/7." />
+<meta name="theme-color" content="#020a0e" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020a0e'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle' fill='%233ff0e0'%3EJF%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">JF</span>
+    <span class="brand-text">
+      <strong>DISTRICT 07</strong>
+      <em>municipal monument</em>
+    </span>
+  </a>
+  <nav class="nav">
+    <a href="#legend">Legend</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#dossier">Dossier</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#wall">Wall</a>
+  </nav>
+  <div class="clock" id="clock">--:--:-- EST</div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="hero-wash" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="eyebrow">DISTRICT 07 &middot; EST. THE MOMENT HE ARRIVED &middot; OPEN 24/7</p>
+
+    <h1 class="hero-title">
+      <span class="t-line" data-text="JEREMY">JEREMY</span>
+      <span class="t-line alt" data-text="FUNG">FUNG</span>
+    </h1>
+
+    <p class="tagline">The man the skyline was built around. Every lit window is a small tribute, and the grid is still expanding.</p>
+
+    <p class="epithet" id="epithet" aria-live="polite">&nbsp;</p>
+
+    <div class="cta-row">
+      <button class="btn-primary" id="glazeBtn" type="button">
+        <span class="btn-label">GLAZE HIM</span>
+        <span class="btn-sub">add one (1) unit of glaze</span>
+      </button>
+      <a class="btn-ghost" href="#dossier">Open the dossier &rarr;</a>
+    </div>
+
+    <ul class="telemetry">
+      <li><span class="tk">AURA INDEX</span><span class="tv" id="auraIndex">1,204.7</span></li>
+      <li><span class="tk">FLAWS ON RECORD</span><span class="tv">0</span></li>
+      <li><span class="tk">L&rsquo;S TAKEN</span><span class="tv">0</span></li>
+      <li><span class="tk">VIBE INTEGRITY</span><span class="tv ok">100%</span></li>
+    </ul>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true"><span></span>SCROLL</div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-track" id="bandTrack"></div>
+</div>
+
+<main>
+
+  <section class="sec reveal" id="legend">
+    <p class="sec-eyebrow">CHAPTER I</p>
+    <h2>Every city has a skyline.<br /><span class="grad">This one has a reason.</span></h2>
+    <div class="split">
+      <div class="prose">
+        <p>In the beginning the district was dark, and it was fine, but it was not <strong>Jeremy Fung</strong>. Sensing the deficiency, the city corrected itself. Urban planners agree on very little, but on this they are unanimous: the lights came on, the traffic started flowing, and every room he entered quietly upgraded itself without a permit.</p>
+        <p>He is the reason the last train waits. He is the reason the coffee shop opens four minutes early on the exact morning you needed it. He once listened to a man explain his fantasy league for eleven minutes and asked a genuinely good follow-up question &mdash; a feat of endurance and empathy for which he has never requested credit.</p>
+        <p>Some men are called &ldquo;solid.&rdquo; Some are called &ldquo;a good guy.&rdquo; Jeremy operates in a register the language has no word for, which is why we built a whole neon city instead of writing a sentence.</p>
+      </div>
+      <aside class="pull-card">
+        <p class="pull-mark">&ldquo;</p>
+        <p class="pull-text">The bar was low until he arrived. Then the bar relocated to the stratosphere and took the building with it.</p>
+        <p class="pull-by">&mdash; District 07 Planning Commission, unanimous</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="numbers">
+    <p class="sec-eyebrow">CHAPTER II</p>
+    <h2>Certified Numbers</h2>
+    <p class="sec-sub">Measured by the GLAZE-TRON 9000. Readings exceed the instrument in three categories, which is why the instrument now lives in a nicer home and does not talk about it.</p>
+
+    <ul class="stat-grid">
+      <li class="stat-card">
+        <span class="stat-num" data-count="99.999" data-dec="3" data-suffix="">0</span>
+        <span class="stat-label">Aura percentile</span>
+      </li>
+      <li class="stat-card">
+        <span class="stat-num" data-count="12480" data-suffix="+">0</span>
+        <span class="stat-label">Compliments absorbed</span>
+      </li>
+      <li class="stat-card">
+        <span class="stat-num" data-count="0">0</span>
+        <span class="stat-label">Flaws logged</span>
+      </li>
+      <li class="stat-card">
+        <span class="stat-num" data-count="1204" data-suffix="">0</span>
+        <span class="stat-label">JF-units of presence</span>
+      </li>
+      <li class="stat-card">
+        <span class="stat-num" data-count="38" data-suffix="">0</span>
+        <span class="stat-label">City blocks brighter</span>
+      </li>
+      <li class="stat-card">
+        <span class="stat-num inf">&infin;</span>
+        <span class="stat-label">Patience reserve</span>
+      </li>
+    </ul>
+
+    <div class="meter-panel">
+      <div class="radar-wrap">
+        <svg class="radar" viewBox="0 0 300 300" role="img" aria-label="Attribute radar chart">
+          <g class="radar-grid">
+            <polygon points="150,30 254,90 254,210 150,270 46,210 46,90" />
+            <polygon points="150,66 224,108 224,192 150,234 76,192 76,108" />
+            <polygon points="150,102 194,126 194,174 150,198 106,174 106,126" />
+            <line x1="150" y1="150" x2="150" y2="30" />
+            <line x1="150" y1="150" x2="254" y2="90" />
+            <line x1="150" y1="150" x2="254" y2="210" />
+            <line x1="150" y1="150" x2="150" y2="270" />
+            <line x1="150" y1="150" x2="46" y2="210" />
+            <line x1="150" y1="150" x2="46" y2="90" />
+          </g>
+          <polygon class="radar-fill" id="radarPoly" points="150,150 150,150 150,150 150,150 150,150 150,150" />
+          <g class="radar-labels">
+            <text x="150" y="20" text-anchor="middle">AURA</text>
+            <text x="272" y="86" text-anchor="middle">COMPOSURE</text>
+            <text x="272" y="222" text-anchor="middle">KINDNESS</text>
+            <text x="150" y="291" text-anchor="middle">FIT</text>
+            <text x="28" y="222" text-anchor="middle">ROOM-READ</text>
+            <text x="28" y="86" text-anchor="middle">RIZZ</text>
+          </g>
+        </svg>
+      </div>
+
+      <ul class="bars" id="bars">
+        <li class="bar" data-value="100" data-display="OVERFLOW">
+          <div class="bar-head"><span>Raw Presence</span><span class="bar-val">MEASUREMENT ERROR</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+        <li class="bar" data-value="98" data-display="98%">
+          <div class="bar-head"><span>Aura</span><span class="bar-val">98%</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+        <li class="bar" data-value="96" data-display="96%">
+          <div class="bar-head"><span>Composure Under Pressure</span><span class="bar-val">96%</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+        <li class="bar" data-value="99" data-display="99%">
+          <div class="bar-head"><span>Rizz (Structural, Load-Bearing)</span><span class="bar-val">99%</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+        <li class="bar" data-value="97" data-display="97%">
+          <div class="bar-head"><span>Explains Things Without Being Condescending</span><span class="bar-val">97%</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+        <li class="bar" data-value="100" data-display="UNBOUNDED">
+          <div class="bar-head"><span>General Fungness</span><span class="bar-val">UNBOUNDED</span></div>
+          <div class="bar-track"><div class="bar-fill"></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="dossier">
+    <p class="sec-eyebrow">CHAPTER III</p>
+    <h2>Subject Dossier</h2>
+    <p class="sec-sub">Holographic municipal ID, sealed in the archive and visible only at night. Handle with respect. Handle with both hands.</p>
+
+    <div class="dossier-grid">
+      <div class="id-card">
+        <div class="id-scan" aria-hidden="true"></div>
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <div class="id-top">
+          <span class="id-org">DISTRICT 07 &middot; CIVIC ARCHIVE</span>
+          <span class="id-live">HOLO</span>
+        </div>
+
+        <div class="id-portrait">
+          <svg viewBox="0 0 200 200" class="id-sigil" aria-hidden="true">
+            <defs>
+              <linearGradient id="sigilGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3ff0e0" />
+                <stop offset="55%" stop-color="#a8fff4" />
+                <stop offset="100%" stop-color="#ff2f7d" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" class="ring1" />
+            <circle cx="100" cy="100" r="70" class="ring2" />
+            <text x="100" y="122" text-anchor="middle" class="sigil-text">JF</text>
+          </svg>
+          <span class="id-photo-note">portrait sealed<br />in the archive</span>
+        </div>
+
+        <div class="id-name">
+          <span class="id-last">FUNG</span>
+          <span class="id-first">JEREMY</span>
+        </div>
+
+        <svg class="barcode" viewBox="0 0 200 34" aria-hidden="true">
+          <g fill="#9df6ec">
+            <rect x="0" width="2" height="34" /><rect x="5" width="5" height="34" /><rect x="13" width="2" height="34" /><rect x="18" width="3" height="34" /><rect x="25" width="6" height="34" /><rect x="35" width="2" height="34" /><rect x="40" width="4" height="34" /><rect x="48" width="2" height="34" /><rect x="53" width="7" height="34" /><rect x="64" width="2" height="34" /><rect x="69" width="3" height="34" /><rect x="76" width="5" height="34" /><rect x="85" width="2" height="34" /><rect x="90" width="4" height="34" /><rect x="98" width="2" height="34" /><rect x="103" width="6" height="34" /><rect x="113" width="3" height="34" /><rect x="120" width="2" height="34" /><rect x="125" width="5" height="34" /><rect x="134" width="2" height="34" /><rect x="139" width="4" height="34" /><rect x="147" width="2" height="34" /><rect x="152" width="6" height="34" /><rect x="162" width="3" height="34" /><rect x="169" width="2" height="34" /><rect x="174" width="5" height="34" /><rect x="183" width="2" height="34" /><rect x="188" width="3" height="34" /><rect x="195" width="5" height="34" />
+          </g>
+        </svg>
+        <p class="id-foot">AUTH-07 / 24&#8209;HR CLEARANCE / DO NOT LAMINATE</p>
+      </div>
+
+      <ul class="facts">
+        <li><span>DESIGNATION</span><strong>LOAD-BEARING HUMAN</strong></li>
+        <li><span>DISTRICT</span><strong>THE SKYLINE &mdash; ALL OF IT</strong></li>
+        <li><span>CLEARANCE</span><strong>EVERYTHING</strong></li>
+        <li><span>AURA</span><strong>MEASURED IN CITY BLOCKS</strong></li>
+        <li><span>THREAT LEVEL</span><strong>ZERO. HE IS POLITE.</strong></li>
+        <li><span>KNOWN WEAKNESSES</span><strong>NONE ON FILE<br /><em>(archive under review since 2019)</em></strong></li>
+        <li><span>STATUS</span><strong class="ok">ASCENDING &middot; NO CEILING DETECTED</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="timeline">
+    <p class="sec-eyebrow">CHAPTER IV</p>
+    <h2>A Record of Excellence</h2>
+    <p class="sec-sub">Compiled by the District 07 Historical Society, which was founded for this purpose and has no other business.</p>
+
+    <ol class="timeline">
+      <li>
+        <span class="tl-time">BEFORE</span>
+        <h3>The city dimmed</h3>
+        <p>Not ominously. It was waiting. Every bulb in the district ran at 94% for reasons the utility company still refuses to explain.</p>
+      </li>
+      <li>
+        <span class="tl-time">ARRIVAL</span>
+        <h3>Streetlights stabilised</h3>
+        <p>Across three boroughs, simultaneously, with no maintenance ticket filed. Nobody understood why. Everybody felt better.</p>
+      </li>
+      <li>
+        <span class="tl-time">THE GLASSES ERA</span>
+        <h3>Prescription: 20/20</h3>
+        <p>Documented side effect: +2 to reading a room, +1 to catching the joke before it lands, and an unspoken bonus to making other people feel included.</p>
+      </li>
+      <li>
+        <span class="tl-time">THE PARALLEL PARK</span>
+        <h3>Executed first attempt</h3>
+        <p>One motion. While mid-sentence about something else entirely. Witnesses wept. The parking spot has since been designated a heritage site.</p>
+      </li>
+      <li>
+        <span class="tl-time">THE &ldquo;NO WORRIES&rdquo; INCIDENT</span>
+        <h3>Said to a man who was, in fact, worried</h3>
+        <p>The man is fine now. He brings it up at dinner. His family has heard the story eleven times and has not once asked him to stop.</p>
+      </li>
+      <li>
+        <span class="tl-time">PRESENT DAY</span>
+        <h3>Aura detectable from orbit</h3>
+        <p>The instrument has been rebuilt four times. Each rebuild is more expensive and more emotional than the last.</p>
+      </li>
+      <li class="tl-now">
+        <span class="tl-time">FUTURE</span>
+        <h3>Unknowable, presumably excellent</h3>
+        <p>Projections are unavailable because the model keeps returning &ldquo;yes.&rdquo;</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec reveal" id="terminal">
+    <p class="sec-eyebrow">CHAPTER V</p>
+    <h2>Terminal Access</h2>
+    <p class="sec-sub">Public civic shell, District 07. Type <code>help</code> for commands. Type <code>glaze</code> as many times as your conscience allows.</p>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">glaze@district07: ~</span>
+      </div>
+      <div class="term-body" id="termBody" tabindex="0" aria-live="polite">
+        <p class="term-line dim">District 07 civic shell &mdash; v7.2.4 (aura-enabled)</p>
+        <p class="term-line dim">Connection secured. Subject: FUNG, JEREMY. Standing: excellent.</p>
+        <p class="term-line">Type <span class="k">help</span> to begin.</p>
+      </div>
+      <form class="term-input-row" id="termForm" autocomplete="off">
+        <label class="prompt" for="termInput">guest@district07:~$</label>
+        <input id="termInput" name="cmd" spellcheck="false" autocapitalize="off" placeholder="glaze" />
+      </form>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="wall">
+    <p class="sec-eyebrow">CHAPTER VI</p>
+    <h2>The Wall of Glaze</h2>
+    <p class="sec-sub">Testimonies from the public, permanently enshrined in the municipal backend. Be normal about him. Nobody has managed it yet.</p>
+
+    <div class="glaze-meter">
+      <div class="gm-head">
+        <span class="gm-label">UNITS OF GLAZE RECORDED</span>
+        <span class="gm-num" id="glazeCount">&mdash;</span>
+      </div>
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+      <span class="gm-note" id="meterNote">calibrating the glaze-o-meter&hellip;</span>
+    </div>
+
+    <form class="glaze-form" id="glazeForm" autocomplete="off">
+      <div class="field-row">
+        <div class="field">
+          <label for="who">Your name (or an alias, we don&rsquo;t judge)</label>
+          <input id="who" name="who" maxlength="24" placeholder="e.g. a grateful witness" required />
+        </div>
+        <div class="field grow">
+          <label for="what">Your testimony</label>
+          <textarea id="what" name="what" maxlength="170" rows="3" placeholder="Jeremy once&hellip;" required></textarea>
+        </div>
+      </div>
+      <div class="form-foot">
+        <span class="hint"><span id="charCount">0</span>/170</span>
+        <button class="btn-primary small" id="submitBtn" type="submit">ADD YOUR GLAZE</button>
+      </div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+
+    <ul class="wall" id="wallList"></ul>
+  </section>
+
+  <section class="sec reveal" id="code">
+    <p class="sec-eyebrow">APPENDIX</p>
+    <h2>Municipal Code</h2>
+    <ol class="rules-list">
+      <li>All glaze must be sincere. Ironically sincere is still sincere; we tested it twice.</li>
+      <li>Do not compare Jeremy to another man. It is unfair to the other man.</li>
+      <li>If Jeremy enters, the room is now the main event. Adjust your posture accordingly.</li>
+      <li>Do not thank him for a favour. He will say it was nothing, and it was not nothing, and now you have to live with that.</li>
+      <li>The meter only goes up. This is not a bug. It is a zoning law.</li>
+      <li>Photographs of Jeremy are permitted. They will not capture it. Try anyway.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-mark">JEREMY FUNG</p>
+  <p class="foot-sub">MIDNIGHT METROPOLIS &middot; DISTRICT 07</p>
+  <div class="foot-row">
+    <button class="btn-ghost tiny" id="copyLink" type="button">Copy link</button>
+    <a class="btn-ghost tiny" href="#top">Back to the skyline</a>
+  </div>
+  <p class="foot-note">Built by admirers. Not affiliated with Jeremy, who is presumably too busy being excellent to notice.</p>
+  <p class="foot-note small">&copy; <span id="year">2026</span> District 07 &middot; No glaze was harmed. Some of it is still warm.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://api.chudsite.workers.dev/sdk.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
