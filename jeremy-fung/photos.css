@@ -1,0 +1,63 @@
+/* archive photo layer — skyline plate + ID portrait */
+
+.strip {
+  position: relative; z-index: 2; overflow: hidden;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(90% 140% at 50% 110%, rgba(63, 240, 224, 0.16), transparent 62%),
+    radial-gradient(70% 90% at 12% 0%, rgba(255, 47, 125, 0.10), transparent 65%),
+    #04151c;
+}
+
+.strip-fig { margin: 0; position: relative; overflow: hidden; min-height: 200px; }
+
+.strip-img {
+  display: block; width: 100%; height: auto; max-height: 62vh;
+  object-fit: cover; object-position: center 55%;
+  filter: saturate(1.06) contrast(1.03) brightness(0.94);
+  transform: scale(1.06);
+  will-change: transform;
+}
+.strip-img.is-hidden { display: none; }
+
+.strip-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2, 10, 14, 0.96) 0%, rgba(2, 10, 14, 0.18) 22%, rgba(2, 10, 14, 0.08) 66%, rgba(2, 10, 14, 0.97) 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(2, 10, 14, 0.55) 100%);
+}
+
+.strip-cap {
+  position: absolute; left: clamp(16px, 4vw, 44px); right: clamp(16px, 4vw, 44px); bottom: 16px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.strip-k { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.22em; color: var(--cyan-soft); text-shadow: 0 0 12px rgba(0,0,0,0.9); }
+.strip-v { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.18em; color: rgba(127, 162, 168, 0.9); text-shadow: 0 0 12px rgba(0,0,0,0.9); }
+
+/* --- ID card portrait --- */
+.id-portrait { position: relative; min-height: 0; }
+
+.id-avatar {
+  position: absolute; top: 50%; left: 50%; z-index: 2;
+  width: 71%; aspect-ratio: 1 / 1; height: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; object-fit: cover; object-position: center 30%;
+  opacity: 0; transition: opacity .7s ease;
+  box-shadow:
+    0 0 0 1px rgba(63, 240, 224, 0.45),
+    0 0 26px rgba(63, 240, 224, 0.22),
+    0 0 70px rgba(63, 240, 224, 0.10);
+  filter: saturate(1.06) contrast(1.04);
+}
+.id-avatar.loaded { opacity: 1; }
+
+.id-card.has-photo .id-sigil .sigil-text { opacity: 0; transition: opacity .4s ease; }
+.id-card.has-photo .id-sigil .ring2 { fill: none; stroke: rgba(157, 246, 236, 0.35); }
+.id-card.has-photo .id-photo-note { opacity: 0; }
+.id-photo-note { transition: opacity .4s ease; }
+
+@media (max-width: 620px) {
+  .strip-img { max-height: 46vh; }
+  .strip-cap { bottom: 12px; }
+  .strip-v { display: none; }
+}
