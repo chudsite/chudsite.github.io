@@ -1,0 +1,154 @@
+/* THE HUZZ DIVISION */
+
+.huzz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 4vw, 40px);
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.huzz-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  background:
+    radial-gradient(90% 90% at 50% 0%, rgba(63, 240, 224, 0.10), transparent 62%),
+    rgba(4, 20, 26, 0.55);
+}
+
+.huzz-radar {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(63, 240, 224, 0.4);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 47, 125, 0.10), transparent 58%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(63, 240, 224, 0.16) 0 1px, transparent 1px 25%),
+    linear-gradient(180deg, #04181f, #020d12);
+  box-shadow: inset 0 0 60px rgba(63, 240, 224, 0.12), 0 0 40px rgba(63, 240, 224, 0.08);
+}
+.huzz-radar::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background: conic-gradient(from 0deg, rgba(63, 240, 224, 0.34), rgba(63, 240, 224, 0.06) 22%, rgba(63, 240, 224, 0) 34%, rgba(63, 240, 224, 0) 100%);
+  animation: huzzSweep 4s linear infinite;
+}
+.huzz-radar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 18px var(--cyan);
+}
+@keyframes huzzSweep { to { transform: rotate(360deg); } }
+
+.blip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--magenta);
+  box-shadow: 0 0 14px rgba(255, 47, 125, 0.9);
+  transform: translate(-50%, -50%);
+  animation: huzzBlip 3.6s ease-in-out infinite;
+}
+.blip.hot {
+  width: 11px;
+  height: 11px;
+  background: #fff1f6;
+  box-shadow: 0 0 20px rgba(255, 47, 125, 1), 0 0 40px rgba(255, 47, 125, 0.55);
+}
+@keyframes huzzBlip {
+  0%, 100% { opacity: 0.18; }
+  45% { opacity: 1; }
+}
+
+.huzz-read { display: flex; flex-direction: column; gap: 5px; margin-top: 14px; text-align: center; }
+.huzz-k { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.huzz-v { font-family: var(--mono); font-size: 0.52rem; letter-spacing: 0.14em; color: rgba(63, 240, 224, 0.7); }
+
+.huzz-side { display: flex; flex-direction: column; gap: 14px; }
+
+.huzz-counter {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008));
+}
+.huzz-num {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  line-height: 1;
+  margin: 8px 0 12px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(255, 47, 125, 0.45), 0 0 60px rgba(63, 240, 224, 0.2);
+}
+.huzz-note { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.1em; color: #5c8489; }
+
+.huzz-feed { list-style: none; margin: 0; padding: 0; min-height: 3.2em; }
+.huzz-feed li {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: #b9f7f1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.huzz-feed li::before { content: "\203A "; color: var(--magenta); }
+.huzz-feed li.is-on { opacity: 1; transform: none; }
+
+.huzz-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.huzz-chips li {
+  border: 1px dashed rgba(63, 240, 224, 0.16);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.huzz-chips span { font-family: var(--mono); font-size: 0.48rem; letter-spacing: 0.16em; color: var(--muted); }
+.huzz-chips strong { font-family: var(--display); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--cyan-soft); font-weight: 600; }
+
+.huzz-foot {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-left: 2px solid rgba(255, 47, 125, 0.5);
+  padding-left: 12px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .huzz-grid { grid-template-columns: minmax(0, 1fr); }
+  .huzz-radar { max-width: 280px; }
+}
+@media (max-width: 520px) {
+  .huzz-chips { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .huzz-radar::before, .blip { animation: none; }
+}
