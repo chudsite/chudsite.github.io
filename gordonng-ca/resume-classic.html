@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#15100d"/>
+<meta name="color-scheme" content="dark"/>
+<title>Résumé (classic) — gordonng.ca</title>
+<meta name="description" content="Classic one-page résumé of gordonng.ca, printable as a PDF."/>
+<meta name="robots" content="noindex"/>
+<link rel="stylesheet" href="./resume.css"/>
+</head>
+<body>
+<header class="rnav">
+  <nav class="rnav-grid" aria-label="Résumé">
+    <a class="rnav-home" href="./index.html"><span aria-hidden="true">←</span><span class="rnav-long">Walk through my world</span><span class="rnav-short">World</span></a>
+    <div class="rnav-view"><a href="./resume.html">Web</a><a aria-current="page" class="is-on" href="./resume-classic.html">Classic</a></div>
+    <div class="rnav-end"><button type="button" class="rnav-print" onclick="window.print()"><span class="rnav-long">Print / Save as PDF</span><span class="rnav-short">Print</span></button></div>
+  </nav>
+</header>
+<div class="cl-stage">
+<main class="cl-page">
+  <header class="cl-head">
+    <h1>gordonng.ca</h1>
+    <p><span><a href="mailto:contact@gordonng.ca">contact@gordonng.ca</a></span><span><span class="cl-pipe"> | </span><a href="https://gordonng.ca">gordonng.ca</a></span><span class="cl-pipe"> | </span>British Columbia, Canada</p>
+  </header>
+  <section>
+    <h2>Education</h2>
+    <div class="cl-entry">
+      <div class="cl-row"><b>University of Victoria</b><span>Expected Apr. 2028</span></div>
+      <div class="cl-row cl-sub"><i>B.Sc. (Honours) in Computer Science, Minor in Mathematics; GPA 8.65/9</i><i>Victoria, BC</i></div>
+    </div>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>Shopify</b></span><span>Hybrid / Montreal, QC</span></div>
+      <div class="cl-role">
+        <div class="cl-row cl-sub"><i>Software Developer Intern, Web Pixels &amp; Data Sharing</i><i>Sept. 2026 – Dec. 2026</i></div>
+        <ul>
+          <li>Built, deployed and fully rolled out a pixel restoration project (sync service, backfill, restore job, dashboards, alerts) in Shopify’s <b>Rails</b> monolith in <b>3 weeks</b>, a week early, with autonomous agent build and review loops.</li>
+          <li>Led a <b>9-person stakeholder review</b> to align on my tech design for a new project before building.</li>
+          <li>Migrated legacy instrumentation to a unified system, improving observability, alerting and code conventions.</li>
+          <li>Fixed and maintained flaky checkout <b>Playwright</b> E2E tests throughout the term.</li>
+          <li>Found and fixed an admin duplicate-submit bug that inflated error rates, caught while testing another feature.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>Leanpub</b></span><span>Remote / Victoria, BC</span></div>
+      <div class="cl-role">
+        <div class="cl-row cl-sub"><i>Software Developer (Part-Time)</i><i>June 2026 – Aug. 2026</i></div>
+        <ul>
+          <li>Sole engineer building Leanpub’s native Discourse replacement: <b>GraphQL</b> API, permission model, moderation, rich-text composition, and unread tracking; <b>87 merged PRs</b> in five weeks.</li>
+          <li>Sole engineer on Leanpub Studio, an AI interview studio (Claude API) that takes authors from an idea to a structured book; built in an open-theme Hack Week and shipped to customers two weeks later.</li>
+          <li>Built an author-to-author affiliate program with click-to-recurring-order attribution, a link builder, and tests validating exact-sum commission splits.</li>
+        </ul>
+      </div>
+      <div class="cl-role">
+        <div class="cl-row cl-sub"><i>Full-Stack Developer (Co-op)</i><i>May 2025 – Dec. 2025</i></div>
+        <ul>
+          <li>Helped ship Leanpub V3, a rebuild from legacy Rails/ERB/HAML to <b>React/Remix, TypeScript</b> and Rails/GraphQL: built and refactored <b>30+</b> pages and forms, and used AI agents to expand RSpec coverage.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>Solasia Sunless</b> <span class="cl-pipe">|</span> <a href="https://solasiasunless.com">solasiasunless.com</a></span><span>Victoria, BC</span></div>
+      <div class="cl-role">
+        <div class="cl-row cl-sub"><i>Freelance Web Developer (Contract)</i><i>Oct. 2025 – Present</i></div>
+        <ul><li>Co-designed and launched a production marketing and booking site (Next.js 15, React 19, TypeScript, Tailwind, Vercel) with an image pipeline, SEO and Acuity API booking; retained for maintenance.</li></ul>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Projects</h2>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>Anchor</b> <span class="cl-pipe">|</span> <i>Next.js, TypeScript, Supabase, Anthropic SDK</i></span><span>2026</span></div>
+      <ul><li>6-hour UVicHacks Claude Hackathon build (team of 4): detects distress from heart-rate data and starts Claude-powered grounding conversations; I owned the detection algorithm, data pipeline and devops.</li></ul>
+    </div>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>Laser Sprint Timer</b> <span class="cl-pipe">|</span> <i>C++, ESP32, embedded systems</i></span><span>2025</span></div>
+      <ul><li>Built a laser-gate sprint timing system on <b>ESP32</b> microcontrollers in <b>C++</b>, letting Claude iterate on the calibration against a constant-velocity rotary chopper test until splits were millisecond-accurate.</li></ul>
+    </div>
+    <div class="cl-entry">
+      <div class="cl-row"><span><b>AI Education Web App</b> <span class="cl-pipe">|</span> <i>Next.js, Python, TensorFlow, FastAPI</i></span><span>2025</span></div>
+      <ul><li>Directed research project (CSC 299, 99%) under Prof. Anthony Estey: a visual neural network builder for high school students, streaming in-browser training feedback from a <b>FastAPI/TensorFlow</b> backend to <b>Next.js</b> via SSE.</li></ul>
+    </div>
+  </section>
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="cl-skills">
+      <p><b>Languages:</b> TypeScript, JavaScript, Ruby, Python, C++, C, Java, SQL</p>
+      <p><b>Front-End:</b> React, Remix (React Router 7), Next.js, Tailwind, Zod</p>
+      <p><b>Back-End:</b> Ruby on Rails, GraphQL, REST APIs, Node.js, FastAPI, MySQL, Redis, Kafka, BigQuery</p>
+      <p><b>AI Workflow:</b> Claude Code, Codex, Pi, cmux, MCP; custom skills, parallel multi-agent loops, agent roles</p>
+      <p><b>Testing/Ops:</b> RSpec, Minitest, Playwright, observability and alerting, feature flags, Docker, AWS, Git</p>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>
