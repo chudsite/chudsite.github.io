@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>#jobmaxx — Job Board</title>
-<meta name="description" content="Every role posted in the #jobmaxx channel, Dec 3–7 2026. Filter by company, function, level and day.">
+<title>#jobmaxx — Tech Job Board</title>
+<meta name="description" content="Tech roles posted in the #jobmaxx channel, archived + updated daily at 9am EST. Filter by seniority, function, company and day.">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./extra.css">
 </head>
 <body>
 
@@ -13,7 +14,7 @@
   <div class="wrap">
     <div class="kicker"><span class="dot"></span>#jobmaxx · BOUBERS</div>
     <h1>The job board<span class="cursor">_</span></h1>
-    <p class="sub">Every role posted in <strong>#jobmaxx</strong> from <strong>Dec 3 → Dec 7, 2026</strong>.<br class="br-m"> Duplicates collapsed. Filter by company, function, level or day.</p>
+    <p class="sub">Every tech role posted in <strong>#jobmaxx</strong> — a <strong>Dec 3–7, 2026</strong> archive plus a <strong>new batch every day at 9:00 AM EST</strong>.<br class="br-m"> Duplicates collapsed. Tech-only by default; filter by seniority, company, function or day.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -48,7 +49,7 @@
       <div class="chips" id="fnChips"></div>
     </div>
     <div class="fgroup">
-      <span class="flabel">Level</span>
+      <span class="flabel">Seniority</span>
       <div class="chips" id="lvChips"></div>
     </div>
     <div class="fgroup">
@@ -56,6 +57,8 @@
       <div class="chips" id="dayChips"></div>
     </div>
   </section>
+
+  <section id="digest" class="digest" hidden aria-label="Latest daily digest"></section>
 
   <div class="toolbar">
     <div id="count" class="count"></div>
@@ -86,10 +89,12 @@
 
   <footer>
     <p id="footline"></p>
-    <p class="muted">Listings link back to their original Discord messages. Not affiliated with the companies listed. The channel archive holds ~10k older postings — ask for a backfill if you want them added here.</p>
+    <p class="muted">Listings link back to their original Discord messages. Not affiliated with the companies listed. The daily 9:00 AM EST digest appends new tech roles here automatically — older archive backfill available on request.</p>
   </footer>
 </main>
 
+<script src="https://api.chudsite.workers.dev/sdk.js"></script>
 <script src="./app.js"></script>
+<script src="./live.js"></script>
 </body>
 </html>
